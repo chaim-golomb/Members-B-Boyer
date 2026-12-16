@@ -47,6 +47,7 @@
   --show-email: block;         /* E-mail in the contact strip        */
   --show-address: block;       /* Address in the contact strip       */
   --show-link: block;          /* Link in the contact strip          */
+  --show-update: none;         /* "Personal update" accordion in the pop-up */
 
   /* ---- Pictures per row (use even numbers so couples stay together) ---- */
   --cols-desktop: 10;          /* laptops and wide screens           */
@@ -309,7 +310,7 @@ body:has(.modal:target) { overflow: hidden; }
 .contact:not(:has(> div > .val:not(:empty))) { display: none; }
 
 /* ---------- Personal update (accordion at the bottom of the pop-up) ---------- */
-.member-update { margin-top: 16px; border: 1px solid var(--textbox-border); border-radius: 8px; background: var(--textbox-bg); }
+.member-update { display: var(--show-update); margin-top: 16px; border: 1px solid var(--textbox-border); border-radius: 8px; background: var(--textbox-bg); }
 .member-update summary { padding: 12px 14px; font-weight: 600; color: var(--accent); cursor: pointer; text-align: center; }
 .member-update .mu-body { display: grid; gap: 12px; padding: 4px 14px 16px; }
 .member-update .mu-q { padding: 16px; background: #fff; border: 1px solid var(--textbox-border); border-radius: 8px; }
@@ -4084,7 +4085,7 @@ body.editing .thumb-link { cursor: grab; }
       <img class="modal-image" alt="Joanna Rees · ג'ואנה ריס" loading="lazy" src="p/Joanna Rees.jpg">
       <div class="langs">
         <section class="col-he" lang="he" dir="rtl"><h2 class="name name-he" data-ph="שם בעברית">ג'ואנה ריס</h2><p class="textbox text-he" data-ph="טקסט בעברית">ג'ואנה ריס עלתה ארצה מלונדון במרץ 2026. ג'ואנה נשואה לג'רמי והיא רופאת משפחה. היא עבדה בעבר בבית אבות יהודי וטיפלה בקשישים ובאנשים בסוף חייהם. התשוקה של ג'ואנה היא יצירת קשרים יהודיים, הפצת מידע ודיבור למען ישראל ברשתות החברתיות. היא הקימה קבוצות וואטסאפ רבות לאנשי מקצוע בתחום הרפואה והבריאות. היא ניהלה קבוצת וואטסאפ לרווקים בלונדון, וזה הוביל ל-7 חתונות. היא מביאה את המודל הזה לישראל. יש לה 6 ילדים ו-5 נכדים, כששניים בדרך. ארבעה ילדים גרים בישראל, שניים בפרנץ' היל, אחד באוניברסיטת רייכמן, ובתה הצעירה מירי לומדת באולפנית אמנה. היא חתמה לאחרונה על דירה בארנונה ומקווה להכיר חברים חדשים מארנונה והסביבה.</p></section>
-        <section class="col-en" lang="en" dir="ltr"><h2 class="name name-en" data-ph="Name in English">Joanna Rees</h2><p class="textbox text-en" data-ph="Text in English">Joanna Rees made Aliyah from London in March 2026. Joanna is married to Jeremy and is a GP (family doctor). She used to work in a Jewish old age home looking after elderly people and people at the end of their lives. Joanna’s passion is making Jewish connections, spreading information and speaking up for Israel on social media. She has set up numerous WhatsApp Groups for medical and related health care professionals. She ran a WhatApp singles group in London and this led to 7 weddings. She is bringing that model over to Israel. She has 6 children and 5 grandchildren with two on the way. Four children live in Israel, two in French Hill, one in Reichman University and her youngest daughter Miri attends Ulpanit Amana. She has just signed on an apartment in Arnona and hopes to make new friends from Arnona and around.</p></section>
+        <section class="col-en" lang="en" dir="ltr"><h2 class="name name-en" data-ph="Name in English">Joanna Rees</h2><p class="textbox text-en" data-ph="Text in English">oanna Rees made Aliyah from London in March 2026. Joanna is married to Jeremy and is a GP (family doctor). She used to work in a Jewish old age home looking after elderly people and people at the end of their lives. Joanna’s passion is making Jewish connections, spreading information and speaking up for Israel on social media. She has set up numerous WhatsApp Groups for medical and related health care professionals. She ran a WhatApp singles group in London and this led to 7 weddings. She is bringing that model over to Israel. She has 6 children and 5 grandchildren with two on the way. Four children live in Israel, two in French Hill, one in Reichman University and her youngest daughter Miri attends Ulpanit Amana. She has just signed on an apartment in Arnona and hopes to make new friends from Arnona and around.</p></section>
       </div>
       <div class="contact">
         <div class="c-phone"><span class="label">Phone</span><a class="val" data-ph="Phone"></a></div>
@@ -4103,7 +4104,7 @@ body.editing .thumb-link { cursor: grab; }
       <a class="modal-close" href="#close" aria-label="Close · סגירה">×</a>
       <img class="modal-image" alt="Jeremy Rees · ג'רמי ריס" loading="lazy" src="p/Jeremy Rees.jpg">
       <div class="langs">
-        <section class="col-he" lang="he" dir="rtl"><h2 class="name name-he" data-ph="שם בעברית">ג'רמי ריס</h2><p class="textbox text-he" data-ph="טקסט בעברית">ג'רמי ריס עלה ארצה מלונדון במרץ 2026. ג'רמי נשוי לג'ואנה והוא נוירולוג. כיום הוא ראש המחלקה הנוירו-אונקולוגית במרכז הרפואי שערי צדק. הוא היה מעורב רבות בקהילה בצפון מערב לונדון בעבר כנאמן בית כנסת והקים בית ספר יסודי יהודי אורתודוקסי. יש לו 6 ילדים ו-5 נכדים, כששניים בדרך. ארבעה ילדים גרים בישראל, שניים בפרנץ' היל, אחד באוניברסיטת רייכמן, ובתו הצעירה מירי לומדת באולפנית אמנה. הוא חתם לאחרונה על חוזה דירה בארנונה ומקווה להכיר חברים חדשים מארנונה והסביבה.</p></section>
+        <section class="col-he" lang="he" dir="rtl"><h2 class="name name-he" data-ph="שם בעברית">ג'רמי ריס</h2><p class="textbox text-he" data-ph="טקסט בעברית">ג'רמי ריס עלה ארצה מלונדון במרץ 2026. ג'רמי נשוי לג'ואנה והוא נוירולוג.<br>כיום הוא ראש המחלקה הנוירו-אונקולוגית במרכז הרפואי שערי צדק. הוא היה מעורב רבות בקהילה בצפון מערב לונדון בעבר כנאמן בית כנסת והקים בית ספר יסודי יהודי אורתודוקסי. יש לו 6 ילדים ו-5 נכדים, כששניים בדרך. ארבעה ילדים גרים בישראל, שניים בפרנץ' היל, אחד באוניברסיטת רייכמן, ובתו הצעירה מירי לומדת באולפנית אמנה. הוא חתם לאחרונה על חוזה דירה בארנונה ומקווה להכיר חברים חדשים מארנונה והסביבה.</p></section>
         <section class="col-en" lang="en" dir="ltr"><h2 class="name name-en" data-ph="Name in English">Jeremy Rees</h2><p class="textbox text-en" data-ph="Text in English">Jeremy Rees made Aliyah from London in March 2026. Jeremy is married to Joanna and is a neurologist. He is now head of neuro-oncology at Shaarei Zedek Medical Center. He was heavily involved in the NW London community before as a shul trustee and set up an orthodox Jewish primary school. He has 6 children and 5 grandchildren with two on the way. Four children live in Israel, two in French Hill, one in Reichman University and his youngest daughter Miri attends Ulpanit Amana. He has just signed on an apartment in Arnona and hopes to make new friends from Arnona and around.</p></section>
       </div>
       <div class="contact">
