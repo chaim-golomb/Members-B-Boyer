@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use the community gallery</title>
-<meta name="claude:search" content="A self-running, narrated walkthrough of the Kehilat Talpiot Hachadasha members' gallery page. An animated pointer shows how to open a member's card, search by name, filter by notes and roles, and change pictures per row, with captions in English and Hebrew. Play, pause, previous and next buttons and a timeline with times let viewers jump to any step, like a video tutorial or screencast.">
+<meta name="claude:search" content="A self-running, narrated walkthrough of the Kehilat Talpiot Hachadasha members' gallery page. An animated pointer shows how to open a member's card, search by name, filter by notes and roles, and change pictures per row, with captions in English and Hebrew. He and En speaker buttons read each step aloud in Hebrew or English. The names shown are made up. Play, pause, previous and next buttons and a timeline with times let viewers jump to any step, like a video tutorial or screencast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -19,17 +19,35 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 
 <style>
 .wrap{max-width:1240px;margin:0 auto;padding:16px 16px 28px}
+@media (max-width:700px){.top h1{width:100%}.top .he{margin-left:0;width:100%}.wrap{padding:10px 16px 24px}.top{margin-bottom:8px;gap:2px 10px}.top h1{font-size:19px}.top h1 span{font-size:13px;margin-top:2px}.top .he{font-size:16px}.ctl{gap:8px;margin-top:10px}.now{margin-left:0;text-align:left;width:100%}}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .top h1{font-size:clamp(22px,3.2vw,34px);line-height:1.05;margin:0;font-weight:800}
 .top h1 span{display:block;font-size:.62em;font-weight:600;color:var(--mute);margin-top:4px}
-.top .he{font-size:clamp(18px,2.4vw,26px);font-weight:700;direction:rtl}
+.top{justify-content:flex-start}
+.top .he{font-size:clamp(18px,2.4vw,26px);font-weight:700;direction:rtl;margin-left:auto;text-align:right}
+.top .he span{display:block;font-size:.62em;font-weight:600;color:var(--mute);margin-top:4px}
+.top h1,.top .he{max-height:160px;overflow:hidden;transition:max-height .6s ease,opacity .5s ease}
+.wrap.tight .top h1,.wrap.tight .top .he{max-height:0;opacity:0}
+.wrap.tight .top{margin-bottom:0}
+.top{transition:margin .6s ease}
+#spk{position:absolute;inset:0;z-index:75;pointer-events:none}
+#spk[hidden]{display:none}
+#spk button{position:absolute;left:-999px;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #c4c8ce;background:#fff;color:#1f2328;font:700 16px/1 Assistant,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#spk button:hover{border-color:#2f5d8a}
+#spk button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#spk button[aria-pressed=true]{background:#2f5d8a;border-color:#2f5d8a;color:#fff}
+#spk svg{width:20px;height:20px;fill:currentColor}
+.mob #spk button{height:36px;padding:0 10px;font-size:15px}
+#spkMsg{position:absolute;right:10px;top:0;pointer-events:none;background:#fff;color:#1f2328;border:1px solid #c4c8ce;border-radius:10px;padding:8px 12px;font:14px/1.35 Assistant,Arial,sans-serif;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#spkMsg[hidden]{display:none}
+#spk.talk button[aria-pressed=true] svg{animation:talk .9s ease-in-out infinite}
 .viewport{position:relative;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#949597}
 .stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;color:#1f2328;cursor:default;user-select:none}
 </style>
 <div class="wrap">
   <div class="top">
-    <h1>How to use the community gallery<span>A self-running tour · about 2½ minutes</span></h1>
-    <div class="he" lang="he">איך משתמשים בגלריית הקהילה</div>
+    <h1>How to use the community gallery<span>A self-running tour · about 2 minutes</span></h1>
+    <div class="he" lang="he">איך משתמשים בגלריית הקהילה<span>סיור שמתנגן מעצמו · כשתי דקות</span></div>
   </div>
 
   <div class="viewport" id="vp">
@@ -70,7 +88,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 .m-range::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:#d5d9de}
 .m-range .fill{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:#2f5d8a}
 .m-thumbk{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#2f5d8a}
-.m-cols output{min-width:2.4em;font-weight:600;text-align:center}
+.m-cols output{min-width:2.4em;white-space:nowrap;font-weight:600;text-align:center}
 .m-count{text-align:center;margin-top:7px;color:#fff;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .m-gal{display:grid;gap:12px;margin-top:10px}
 .m-it{position:relative;min-width:0}
@@ -101,6 +119,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 .m-contact{display:flex;justify-content:center;gap:28px;margin-top:12px;padding-top:10px;border-top:1px solid #e4e6ea;text-align:center;font-size:13.5px}
 .m-contact em{display:block;font-style:normal;font-size:10.5px;color:#8a8f98;letter-spacing:.04em}
 .m-contact a{color:#2f5d8a}
+/* phone layout: the gallery as it looks on a phone */
+.mob #mock{width:400px;height:560px;font-size:13px}
+.mob .m-opt{padding:3px 12px}
+.mob .m-lang{padding-bottom:5px}
+.mob .m-hdr{height:52px;padding:0 12px;font-size:11.5px}
+.mob .m-hdr img{width:40px;height:40px}
+.mob .m-page{width:auto;padding:0 10px}
+.mob .m-intro p{font-size:10.5px;padding:6px 8px}
+.mob .m-bar{flex-wrap:wrap;gap:8px}
+.mob .m-in{width:290px}
+.mob #m-notes{width:230px}
+.mob .m-box{width:86%;padding:8px 14px 14px}
+.mob .m-mimg{width:150px;height:150px}
+.mob .m-langs{flex-direction:column;gap:8px}
+.mob .m-langs h3{font-size:17px}
+.mob .m-contact{gap:18px}
 </style>
 <div id="mock"></div>
 
@@ -113,14 +147,34 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 .rip{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid var(--ring);z-index:55;pointer-events:none}
 #key{position:absolute;left:50%;top:470px;transform:translateX(-50%);z-index:45;background:#fff;color:#1f2328;border:2px solid #c4c8ce;border-bottom-width:6px;border-radius:12px;padding:10px 26px;font:700 30px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #over{position:absolute;inset:0 0 190px 0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(20,26,34,.82);color:#fff;font-family:Assistant,"Segoe UI",Arial,sans-serif;text-align:center}
-#over[hidden],#key[hidden]{display:none}
+#over[hidden],#key[hidden],#cap.none{display:none}
+#over.full{inset:0}
 #over img{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #over h2{font-size:52px;line-height:1.05;margin:22px 0 6px;font-weight:800}
 #over .he{font-size:40px;font-weight:700;direction:rtl}
+#over .sub{font-size:32px;font-weight:600;margin:26px 0 0;color:#cfe2f5}
+#over .sub.he{margin-top:6px;font-size:30px}
 #over ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:left;width:980px}
 #over li{display:grid;grid-template-columns:44px 1fr 1fr;align-items:center;gap:16px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 18px;font-size:22px}
 #over li b{width:36px;height:36px;border-radius:50%;background:var(--ring);color:#1f2328;display:grid;place-items:center;font-size:18px}
 #over li span:last-child{direction:rtl;text-align:right}
+.mob #key{top:56%}
+.mob #over{inset:0}
+.mob #over h2{font-size:30px;margin-top:16px}
+.mob #over .he{font-size:24px}
+.mob #over img{width:84px;height:84px}
+.mob #over .sub{font-size:20px;margin-top:16px}
+.mob #over .sub.he{font-size:19px;margin-top:4px}
+.mob #over ul{width:92%;gap:8px}
+.mob #over li{grid-template-columns:28px 1fr;gap:2px 10px;font-size:15px;padding:8px 10px}
+.mob #over li b{width:26px;height:26px;font-size:13px;grid-row:span 2}
+.mob #over li span:last-child{grid-column:2}
+.mob .sample{top:auto;bottom:8px;right:8px;font-size:10px}
+#capHost #cap{position:static;height:auto;padding:12px 14px 14px;gap:6px;border-radius:0 0 14px 14px}
+#capHost #cap .ttl{font-size:13px;flex-wrap:wrap;gap:2px 10px}
+#capHost #cap .txt{grid-template-columns:1fr;gap:8px}
+#capHost #cap .en,#capHost #cap .hb{font-size:18px;line-height:1.35}
+.viewport.mobv{border-radius:14px 14px 0 0}
 .sample{position:absolute;right:14px;top:574px;z-index:46;font:12px/1 Assistant,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
 #cap{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:70;background:#1b2129;color:#fff;font-family:Assistant,"Segoe UI",Arial,sans-serif;padding:18px 34px;display:grid;grid-template-rows:auto 1fr;gap:10px;border-top:4px solid #2f5d8a}
 #cap .ttl{display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:#9cc3e8}
@@ -134,11 +188,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 <svg id="cur" viewBox="0 0 30 38" aria-hidden="true"><path d="M3 2 L3 30 L10 23.5 L15 35 L20 32.8 L15 21.5 L24.5 21.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
 <div id="key" hidden></div>
 <div id="over" hidden></div>
-<div class="sample">Names and faces in this tour are made-up examples</div>
+    <div class="spk" id="spk" role="group" aria-label="Narration · קריינות">
+      <button id="spkHe" data-v="he" aria-pressed="false" title="קריינות בעברית · Hebrew narration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg>He</button>
+      <button id="spkEn" data-v="en" aria-pressed="false" title="English narration · קריינות באנגלית"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg>En</button>
+    </div>
+<div class="sample">The names in this tour are made up · <span lang="he">השמות בסיור בדויים</span></div>
 <div id="cap"><div class="ttl"><span id="capT"></span><span id="capTh"></span></div><div class="txt"><div class="en" id="capEn"></div><div class="hb" lang="he" id="capHe"></div></div></div>
 
     </div>
   </div>
+  <div id="capHost"></div>
 
 <style>
 /* ---- player controls and timeline ---- */
@@ -169,6 +228,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 .list button.on{background:var(--fill);border-color:var(--fill);color:#fff}
 .list button small{font-variant-numeric:tabular-nums;color:inherit;opacity:.7;margin-right:6px}
 .hint{color:var(--mute);font-size:13px;margin-top:10px}
+@keyframes talk{50%{opacity:.35}}
 </style>
   <div class="ctl">
     <button id="bRestart" aria-label="Start again" title="Start again (Home)"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
@@ -184,7 +244,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
     <div class="ticks" id="ticks"></div>
   </div>
   <div class="list" id="list"></div>
-  <div class="hint">Click the timeline or a step to jump there. Keys: Space play/pause · ← → previous/next step · Home start again.</div>
+  <div class="hint">Press He or En beside the filters to hear the narration in Hebrew or English (press it again to stop); the tour waits for each sentence to finish. Click the timeline or a step to jump there. Keys: Space play/pause · ← → previous/next step · Home start again.</div>
 </div>
 
 <script>
@@ -304,20 +364,20 @@ function modal(i){
 }
 function page(st){
   const vis=shown(st), nt=notesText(st);
-  const r=(st.cols-2)/10*100;
+  const r=(st.cols-2)/10*100, maxC=MOB?4:12, use=Math.min(st.cols,maxC);
   const nameHtml=st.name?esc(st.name)+(st.nameFocus?'<i class="m-caret"></i>':''):(st.nameFocus?'<i class="m-caret"></i>':'Filter by name · סינון לפי שם (a, b, c)');
   const notesHtml=st.q?esc(st.q):(nt===null?'Filter by notes · סינון לפי הערות':esc(nt));
-  return `<div class="m-hdr"><div>Kehilat<br>Talpiot<br>Hachadasha</div><img src="${LOGO}" alt=""><div class="he">קהילת<br>תלפיות<br>החדשה</div></div>
+  return `<div class="m-inner"><div class="m-hdr"><div>Kehilat<br>Talpiot<br>Hachadasha</div><img src="${LOGO}" alt=""><div class="he">קהילת<br>תלפיות<br>החדשה</div></div>
 <div class="m-page" id="m-page">
 <div class="m-intro" id="m-intro"><p>Get to know the community members. Click on a picture and discover the name and sometimes additional details.</p><p dir="rtl" lang="he">הכר את חברי הקהילה. הקלק על תמונה וגלה את השם ולפעמים פרטים נוספים.</p></div>
 <div id="m-filters"><div class="m-bar" id="m-bar">
  <div class="m-in ${st.name||st.nameFocus?'':'ph'}" id="m-name">${nameHtml}${st.name?'<span class="m-x" id="m-nameclear">×</span>':''}</div>
  <div class="m-notesbox"><div class="m-in ${st.q?'typing':nt===null?'ph':''}" id="m-notes" ${st.lang==='he'&&nt?'dir="rtl"':''}>${notesHtml}${nt!==null||st.q?'<span class="m-x" id="m-notesclear">×</span>':''}</div>${st.open?panel(st):''}</div>
- <div class="m-cols" id="m-cols">Per row <div class="m-range" id="m-range"><div class="fill" style="width:${r}%"></div><div class="m-thumbk" style="left:${r}%"></div></div><output>${st.cols}</output></div>
+ <div class="m-cols" id="m-cols">Per row <div class="m-range" id="m-range"><div class="fill" style="width:${r}%"></div><div class="m-thumbk" style="left:${r}%"></div></div><output>${use<st.cols?st.cols+' → '+use:st.cols}</output></div>
 </div>
 <div class="m-count" id="m-count">${vis.length} of ${P.length} shown · מוצגים ${vis.length} מתוך ${P.length}</div></div>
-<div class="m-gal" id="m-gal" style="grid-template-columns:repeat(${st.cols},minmax(0,1fr))">${arrange(vis,st.cols).map(card).join('')}</div>
-</div>${st.modal!==null?modal(st.modal):''}`;
+<div class="m-gal" id="m-gal" style="grid-template-columns:repeat(${use},minmax(0,1fr))">${arrange(vis,use).map(card).join('')}</div>
+</div></div>${st.modal!==null?modal(st.modal):''}`;
 }
 
 /* ================= the script of the tour =================
@@ -325,88 +385,83 @@ function page(st){
    state changes [time, changes], typing, pointer moves [time, target], clicks. */
 const opt=v=>`.m-opt[data-v="${v}"]`;
 const S=[
- {t:'Welcome',th:'ברוכים הבאים',d:6,base:{overlay:'title'},
-  caps:[[0,'A short tour of the members’ gallery: finding people, opening their cards and using the filters.','סיור קצר בגלריית חברי הקהילה: איך מוצאים אנשים, פותחים כרטיס ומשתמשים בסינון.']]},
- {t:'The page at a glance',th:'הדף במבט אחד',d:14,
-  caps:[[0,'At the top: the community’s name and logo.','בראש הדף: שם הקהילה והלוגו.'],
-        [3,'Two short notes explain the page, in English and in Hebrew.','שתי הערות קצרות מסבירות את הדף, באנגלית ובעברית.'],
-        [6,'The filter bar: search by name, filter by notes, and choose how many pictures per row.','סרגל הסינון: חיפוש לפי שם, סינון לפי הערות ובחירת מספר התמונות בשורה.'],
-        [10,'Under it, how many people are shown, and then the gallery itself.','מתחתיו מספר האנשים המוצגים, ואחריו הגלריה עצמה.']],
-  steps:[[0,{hl:['.m-hdr']}],[3,{hl:['#m-intro']}],[6,{hl:['#m-bar']}],[10,{hl:['#m-count']}],[11.5,{hl:['#m-count',['#m-gal']]}]]},
+ {t:'The page at a glance',th:'הדף במבט אחד',d:8,
+  caps:[[0,'The filter bar: search by name, filter by notes, and choose how many pictures per row.','סרגל הסינון: חיפוש לפי שם, סינון לפי הערות ובחירת מספר התמונות בשורה.'],
+        [4,'Under it, how many people are shown, and then the gallery itself.','מתחתיו מספר האנשים המוצגים, ואחריו הגלריה עצמה.']],
+  steps:[[0,{hl:['#m-bar']}],[4,{hl:['#m-count']}],[5.6,{hl:['#m-count',['#m-gal']]}]]},
  {t:'Open a member’s card',th:'פתיחת כרטיס',d:10,
   caps:[[0,'Click or tap any picture to open that person’s card.','לחצו על תמונה כלשהי כדי לפתוח את הכרטיס של אותו אדם.'],
         [3.5,'The card shows a large picture, the name in Hebrew and English, and what the person wrote about themselves.','בכרטיס: תמונה גדולה, השם בעברית ובאנגלית, ומה שהאדם כתב על עצמו.'],
-        [7,'Contact details appear at the bottom, when the person chose to share them.','פרטי קשר מופיעים בתחתית, אם האדם בחר לשתף אותם.']],
-  cur:[[0,{x:700,y:420}],[1.6,'#m-p3']],clicks:[2],
+        [7,'Contact details appear at the bottom, when the person chooses to share them.','פרטי קשר מופיעים בתחתית, אם האדם בחר לשתף אותם.']],
+  cur:[[0,{fx:.55,fy:.69}],[1.6,'#m-p3']],clicks:[2],
   steps:[[2.1,{modal:3}],[3.5,{hl:['.m-langs']}],[7,{hl:['.m-contact']}]]},
  {t:'Close the card',th:'סגירת הכרטיס',d:10,base:{modal:3},
   caps:[[0,'To close a card, click the × in its corner…','כדי לסגור כרטיס, לחצו על ה-× בפינה…'],
         [3.2,'…or click anywhere on the dark area around it.','…או לחצו בכל מקום על הרקע הכהה מסביב.'],
         [7.6,'On a keyboard, the Esc key closes it too.','במקלדת, גם מקש Esc סוגר אותו.']],
-  cur:[[0,{x:820,y:300}],[1.2,'.m-close'],[2.2,'.m-close'],[3.2,'#m-p13'],[4.6,{x:140,y:380}]],clicks:[1.6,3.4,5.2],
+  cur:[[0,{fx:.64,fy:.49}],[1.2,'.m-close'],[2.2,'.m-close'],[3.2,'#m-p13'],[4.6,'BACKDROP']],clicks:[1.6,3.4,5.2],
   steps:[[1.7,{modal:null}],[3.5,{modal:13}],[5.3,{modal:null}],[7.6,{key:'Esc'}],[9.6,{key:null}]]},
  {t:'Couples',th:'בני זוג',d:9,
-  caps:[[0,'Couples sit side by side, in one shared frame.','בני זוג מוצגים זה לצד זה, במסגרת אחת משותפת.'],
+  caps:[[0,'Couples appear side by side, in one shared frame.','בני זוג מוצגים זה לצד זה, במסגרת אחת משותפת.'],
         [4.5,'When a filter shows only one of them, that person appears on their own.','כשהסינון מציג רק אחד מהם, הוא מופיע לבד.']],
-  cur:[[0,{x:640,y:420}],[1.2,'#m-p8']],
+  cur:[[0,{fx:.5,fy:.69}],[1.2,'#m-p8']],
   steps:[[0.3,{hl:[['#m-p8','#m-p9'],['#m-p1','#m-p2']]}],[4.5,{hl:['#m-p18']}]],
   cur2:[[4.5,'#m-p18']]},
  {t:'Search by name',th:'חיפוש לפי שם',d:12,
-  caps:[[0,'Type in the name box to find someone. The gallery narrows as you type.','הקלידו בתיבת השם כדי למצוא מישהו. הגלריה מצטמצמת תוך כדי הקלדה.'],
+  caps:[[0,'Type in the name box to find someone. The listing narrows as you type.','הקלידו בתיבת השם כדי למצוא מישהו. בחירה מצטמצמת תוך כדי הקלדה.'],
         [6,'Hebrew works too, and capital letters or vowel marks don’t matter.','אפשר לחפש גם בעברית, ואותיות גדולות או ניקוד לא משנים.']],
-  cur:[[0,{x:640,y:420}],[0.9,'#m-name']],clicks:[1.1],
+  cur:[[0,{fx:.5,fy:.69}],[0.9,'#m-name']],clicks:[1.1],
   steps:[[1.2,{nameFocus:true}],[3.2,{hl:['#m-gal']}],[5.8,{name:'',hl:[]}],[8,{hl:['#m-gal']}]],
   type:[[1.5,'name','cohen'],[6.3,'name','כהן']]},
  {t:'Several names at once',th:'כמה שמות יחד',d:13,
   caps:[[0,'Two words with a space between them find people whose name has both words.','שתי מילים עם רווח ביניהן מוצאות אנשים ששמם מכיל את שתי המילים.'],
         [6.5,'A comma between names finds any of them: here, two families at once.','פסיק בין שמות מוצא כל אחד מהם: כאן, שתי משפחות בבת אחת.']],
-  cur:[[0,{x:640,y:420}],[0.8,'#m-name']],clicks:[1],
+  cur:[[0,{fx:.5,fy:.69}],[0.8,'#m-name']],clicks:[1],
   steps:[[1.1,{nameFocus:true,hl:['#m-name']}],[6.3,{name:''}],[9,{hl:['#m-name','#m-gal']}]],
   type:[[1.4,'name','ben'],[3.6,'name','ben gold'],[6.8,'name','levi, gold']]},
  {t:'Clear a box',th:'ניקוי תיבה',d:7,base:{name:'levi, gold'},
   caps:[[0,'The × at the end of a box clears it and brings everyone back.','ה-× בקצה התיבה מנקה אותה ומחזיר את כולם.']],
-  cur:[[0,{x:640,y:420}],[1.6,'#m-nameclear']],clicks:[2.2],
+  cur:[[0,{fx:.5,fy:.69}],[1.6,'#m-nameclear']],clicks:[2.2],
   steps:[[0,{hl:['#m-name']}],[2.3,{name:'',hl:['#m-count']}]]},
  {t:'See everyone',th:'הצגת כולם',d:12,
   caps:[[0,'The page opens with only the people who have a picture: see the notes box.','הדף נפתח כשמוצגים רק אנשים עם תמונה: ראו את תיבת ההערות.'],
         [3.2,'Click the notes box to open its list, and tick All to see everyone.','לחצו על תיבת ההערות כדי לפתוח את הרשימה, וסמנו "הכל" כדי לראות את כולם.'],
-        [7.6,'People without a picture yet show their names instead.','מי שעדיין אין לו תמונה מוצג עם שמו במקום תמונה.']],
-  cur:[[0,{x:640,y:420}],[2.6,'#m-notes'],[4.8,opt('__all__')],[6.6,{x:1180,y:250}],[8.4,'#m-p6']],clicks:[3.4,5.6,7],
+        [7.6,'People without a picture show their names instead.','מי שעדיין אין לו תמונה מוצג עם שמו במקום תמונה.']],
+  cur:[[0,{fx:.5,fy:.69}],[2.6,'#m-notes'],[4.8,opt('__all__')],[6.6,'#m-intro p:last-child'],[8.4,'#m-p6']],clicks:[3.4,5.6,7],
   steps:[[0,{hl:['#m-notes','#m-count']}],[3.5,{open:true,hl:[]}],[5.7,{sel:ALL}],[7.1,{open:false}],[7.6,{hl:[['#m-p6','#m-p7'],'#m-p10','#m-p17','#m-p21']}]]},
  {t:'Find people by role',th:'חיפוש לפי תפקיד',d:14,base:{sel:ALL},
-  caps:[[0,'The list also holds roles in the community. The two buttons at its top switch it between Hebrew and English.','ברשימה יש גם תפקידים בקהילה. שני הכפתורים בראשה מחליפים בין עברית לאנגלית.'],
-        [5,'Untick All, then tick the roles you want: for example, the committee.','בטלו את "הכל" וסמנו את התפקידים הרצויים: למשל, חברי הוועד.'],
+  caps:[[0,'The list also shows roles in the community. The two buttons at its top toggle between Hebrew and English.','ברשימה יש גם תפקידים בקהילה. שני הכפתורים בראשה מחליפים בין עברית לאנגלית.'],
+        [5,'Untick All, then tick the roles you want to show: for example, the committee.','בטלו את "הכל" וסמנו את התפקידים הרצויים: למשל, חברי הוועד.'],
         [10.6,'The number beside each line says how many people have it. Click outside the list to close it.','המספר ליד כל שורה מראה לכמה אנשים היא שייכת. לחיצה מחוץ לרשימה סוגרת אותה.']],
-  cur:[[0,{x:640,y:420}],[0.8,'#m-notes'],[2.6,'[data-lang="en"]'],[5.2,opt('__all__')],[6.6,opt('חבר ועד')],[7.6,opt('חברת ועד')],[8.6,opt('יושב ראש הועד')],[11.6,{x:1180,y:260}]],
+  cur:[[0,{fx:.5,fy:.69}],[0.8,'#m-notes'],[2.6,'[data-lang="en"]'],[5.2,opt('__all__')],[6.6,opt('חבר ועד')],[7.6,opt('חברת ועד')],[8.6,opt('יושב ראש הועד')],[11.6,'#m-intro p:last-child']],
   clicks:[1,3,5.8,7,8,9,12],
   steps:[[1.1,{open:true,hl:['#m-panel']}],[3.1,{lang:'en'}],[5.9,{sel:[],hl:[]}],[7.1,{sel:['חבר ועד']}],[8.1,{sel:['חבר ועד','חברת ועד']}],[9.1,{sel:['חבר ועד','חברת ועד','יושב ראש הועד']}],[10.6,{hl:['#m-panel']}],[12.1,{open:false,hl:['#m-gal','#m-count']}]]},
  {t:'Typing in the notes list',th:'הקלדה ברשימת ההערות',d:10,base:{sel:ALL},
   caps:[[0,'A shortcut: click the notes box and start typing to narrow the list…','קיצור דרך: לחצו על תיבת ההערות והתחילו להקליד כדי לצמצם את הרשימה…'],
         [5,'…then press Enter to tick only the notes that match.','…ואז לחצו Enter כדי לסמן רק את ההערות המתאימות.']],
-  cur:[[0,{x:640,y:420}],[0.8,'#m-notes'],[6.8,'#m-notes'],[7.6,{x:1180,y:260}]],clicks:[1,8.1],
+  cur:[[0,{fx:.5,fy:.69}],[0.8,'#m-notes'],[6.8,'#m-notes'],[7.6,'#m-intro p:last-child']],clicks:[1,8.1],
   steps:[[1.1,{open:true}],[3.4,{hl:['#m-panel']}],[5,{key:'Enter',hl:[]}],[5.4,{q:'',sel:['גזברית']}],[6.6,{key:null}],[8.2,{open:false,hl:['#m-gal']}]],
   type:[[1.7,'q','גזבר',.32,5.4]]},
  {t:'Both filters together',th:'שני המסננים יחד',d:11,base:{sel:['עם מידע']},
   caps:[[0,'The two boxes work together: a person shows only if they match both.','שתי התיבות פועלות יחד: אדם מוצג רק אם הוא מתאים לשתיהן.'],
         [4,'Here: people who wrote about themselves, named Cohen.','כאן: מי שכתב על עצמו, ששמו כהן.'],
         [7.8,'The × in the notes box puts everyone back.','ה-× בתיבת ההערות מחזיר את כולם.']],
-  cur:[[0,{x:640,y:420}],[2.6,'#m-name'],[7.4,'#m-notesclear']],clicks:[2.9,8.2],
+  cur:[[0,{fx:.5,fy:.69}],[2.6,'#m-name'],[7.4,'#m-notesclear']],clicks:[2.9,8.2],
   steps:[[0,{hl:['#m-notes']}],[3,{nameFocus:true,hl:[]}],[5,{hl:['#m-gal']}],[8.3,{sel:ALL,hl:['#m-gal']}]],
   type:[[3.3,'name','cohen']]},
- {t:'Pictures per row',th:'תמונות בשורה',d:11,
-  caps:[[0,'The Per row slider sets how many pictures fit in each row.','המחוון Per row קובע כמה תמונות נכנסות בכל שורה.'],
-        [5.5,'It moves in even steps so couples stay together. A narrow screen fits fewer, and phones start with 6.','הוא זז בצעדים זוגיים כדי שבני זוג יישארו יחד. במסך צר נכנסות פחות, ובטלפון מתחילים עם 6.']],
-  cur:[[0,{x:640,y:420}],[1.2,'THUMB']],
-  steps:[[0,{hl:['#m-cols']}],[1.6,{drag:true}],[2.1,{cols:8}],[2.6,{cols:6}],[3.2,{drag:false}],[5.2,{drag:true}],[5.6,{cols:8}],[6,{cols:10}],[6.4,{cols:12}],[7,{drag:false}],[8.6,{drag:true}],[9,{cols:10}],[9.4,{drag:false}]]},
- {t:'That’s it',th:'זהו',d:10,base:{overlay:'recap'},
-  caps:[[0,'Enjoy getting to know the community!','תהנו להכיר את חברי הקהילה!']]}
+ {t:'Pictures per row',th:'תמונות בשורה',d:5,
+  caps:[[0,'The Per row slider sets how many pictures fit in each row.','המחוון Per row קובע כמה תמונות נכנסות בכל שורה.']],
+  cur:[[0,{fx:.5,fy:.69}],[1.2,'THUMB']],
+  steps:[[0,{hl:['#m-cols']}],[1.6,{drag:true}],[2.1,{cols:8}],[2.6,{cols:6}],[3.2,{drag:false}]]},
+ {t:'Thank you',th:'תודה',d:6,base:{overlay:'thanks'},
+  caps:[[0,'','']]}
 ];
 let acc=0; S.forEach((s,i)=>{s.n=i+1;s.start=acc;acc+=s.d;});
 const TOTAL=acc;
 
 function sceneAt(t){ let i=S.length-1; while(i>0&&S[i].start>t) i--; return S[i]; }
 function stateAt(sc,lt){
-  const st=Object.assign({},DEF,sc.base||{});
+  const st=Object.assign({},DEF,{cols:MOB?6:10},sc.base||{});
   (sc.steps||[]).forEach(([at,ch])=>{ if(lt>=at) Object.assign(st,ch); });
   (sc.type||[]).forEach(([at,f,txt,sp,end])=>{
     if(lt<at||(end&&lt>=end)) return;
@@ -420,12 +475,22 @@ function stateAt(sc,lt){
 /* ================= running it ================= */
 const $=id=>document.getElementById(id);
 const stage=$('stage'),vp=$('vp'),mock=$('mock'),fx=$('fx'),cur=$('cur');
+let MOB=false,MW=1280,MH=610,SY=0;
 let t=0,playing=true,last=null,scale=1,lastKey='',lastCap='',lastOver='',lastHl='';
 
 function fit(){
-  const w=vp.parentElement.clientWidth-32, maxH=Math.max(260,innerHeight-230);
-  scale=Math.min(w/1280, maxH/800);
-  vp.style.height=800*scale+'px'; vp.style.width=1280*scale+'px'; vp.style.marginInline='auto';
+  const w=vp.parentElement.clientWidth-32, mob=w<700;
+  if(mob!==MOB){
+    MOB=mob; MW=mob?400:1280; MH=mob?560:610;
+    stage.classList.toggle('mob',mob); vp.classList.toggle('mobv',mob);
+    const cap=$('cap'); (mob?$('capHost'):stage).appendChild(cap);
+    lastKey=''; lastHl=''; lastCap='';
+  }
+  stage.style.width=MW+'px'; stage.style.height=(MOB?MH:800)+'px';
+  const SH=MOB?MH:800, maxH=Math.max(260,innerHeight-230);
+  scale=MOB?w/MW:Math.min(w/1280,maxH/800);
+  vp.style.height=SH*scale+'px'; vp.style.width=MW*scale+'px'; vp.style.marginInline='auto';
+  $('capHost').style.width=MOB?MW*scale+'px':''; $('capHost').style.marginInline='auto';
   stage.style.transform=`scale(${scale})`;
 }
 const resizer=new ResizeObserver(()=>{fit();});
@@ -444,7 +509,8 @@ function rectOf(sel){
 }
 function where(tg,st){
   if(tg==null) return null;
-  if(typeof tg==='object'&&!Array.isArray(tg)) return tg;
+  if(typeof tg==='object'&&!Array.isArray(tg)) return tg.fx!=null?{x:tg.fx*MW,y:tg.fy*MH}:tg;
+  if(tg==='BACKDROP') return MOB?{x:12,y:MH*.6}:{x:140,y:380};
   if(tg==='THUMB'){ const r=rectOf('#m-range'); return r&&{x:r.x+(st.cols-2)/10*r.w-3,y:r.y+r.h/2-3}; }
   const r=rectOf(tg); return r&&{x:r.x+r.w/2-3,y:r.y+r.h/2-3};
 }
@@ -461,14 +527,29 @@ function pointer(sc,lt,st){
   const e=ease(p); return {x:pa.x+(pb.x-pa.x)*e,y:pa.y+(pb.y-pa.y)*e};
 }
 
+function placeSpk(){
+  const bar=rectOf(MOB?'#m-notes':['#m-name','#m-cols']); if(!bar) return;
+  if(vp.scrollLeft||vp.scrollTop){ vp.scrollLeft=0; vp.scrollTop=0; }
+  const H=$('spkHe'),E=$('spkEn'),bh=H.offsetHeight||40, top=Math.round(bar.y+(bar.h-bh)/2);
+  if(MOB){ E.style.left=Math.round(bar.x-10-E.offsetWidth)+'px'; H.style.left=Math.round(bar.r+10)+'px'; }
+  else{ H.style.left=Math.round(bar.r+18)+'px'; E.style.left=Math.round(bar.r+18+H.offsetWidth+6)+'px'; }
+  H.style.top=E.style.top=top+'px';
+  const m=$('spkMsg'); if(m) m.style.top=(top+bh+8)+'px';
+}
 function draw(){
   const sc=sceneAt(Math.min(t,TOTAL-0.001)), lt=Math.min(t,TOTAL-0.001)-sc.start, st=stateAt(sc,lt);
   const key=JSON.stringify([st.name,st.nameFocus,st.sel,st.open,st.lang,st.q,st.cols,st.modal]);
-  if(key!==lastKey){ mock.innerHTML=page(st); lastKey=key; lastHl=''; }
+  if(key!==lastKey){ mock.innerHTML=page(st); lastKey=key; lastHl=''; const f=$('m-filters'); SY=f?f.offsetTop-10:0; }
+  // from 5 s on, the page is scrolled so the filter bar sits at the top
+  const sp=Math.max(0,Math.min(1,(t-5)/.7)), sy=Math.round(SY*(sp<.5?2*sp*sp:1-(-2*sp+2)**2/2));
+  const inner=mock.querySelector('.m-inner'); if(inner) inner.style.transform=sy?`translateY(${-sy}px)`:'';
+  document.querySelector('.wrap').classList.toggle('tight',t>=5);
+  placeSpk();
   // overlays
   const ov=st.overlay||'';
-  if(ov!==lastOver){ lastOver=ov; const o=$('over'); o.hidden=!ov;
+  if(ov!==lastOver){ lastOver=ov; const o=$('over'); o.hidden=!ov; o.classList.toggle('full',ov==='thanks');
     if(ov==='title') o.innerHTML=`<div><img src="${LOGO}" alt=""><h2>How to use the community gallery</h2><div class="he" lang="he">איך משתמשים בגלריית הקהילה</div></div>`;
+    if(ov==='thanks') o.innerHTML=`<div><h2>Thank you</h2><div class="he" lang="he">תודה רבה</div><p class="sub">Get to know the community</p><p class="sub he" lang="he">הכירו את הקהילה</p></div>`;
     if(ov==='recap') o.innerHTML='<ul>'+[
       ['Click a picture to open a card','לחצו על תמונה כדי לפתוח כרטיס'],
       ['Type names; a comma finds any of them','הקלידו שמות; פסיק מוצא כל אחד מהם'],
@@ -479,7 +560,7 @@ function draw(){
   }
   const k=$('key'); k.hidden=!st.key; if(st.key) k.textContent=st.key;
   // spotlight rings
-  const hk=JSON.stringify(st.hl)+lastKey;
+  const hk=JSON.stringify(st.hl)+lastKey+'|'+sy;
   const rings=st.hl.map(s=>rectOf(s)).filter(Boolean);
   let html=rings.map(r=>`<div class="ring" style="left:${r.x-8}px;top:${r.y-8}px;width:${r.w+16}px;height:${r.h+16}px"></div>`).join('');
   // click ripples
@@ -493,6 +574,7 @@ function draw(){
   // caption
   let cp=sc.caps[0]; sc.caps.forEach(c=>{ if(lt>=c[0]) cp=c; });
   const ck=sc.n+'|'+cp[0];
+  $('cap').classList.toggle('none',!cp[1]);
   if(ck!==lastCap){ lastCap=ck;
     $('capT').textContent=`Step ${sc.n} of ${S.length} · ${sc.t}`; $('capTh').textContent=`${sc.th} · שלב ${sc.n} מתוך ${S.length}`;
     const en=$('capEn'),he=$('capHe'); en.textContent=cp[1]; he.textContent=cp[2];
@@ -500,6 +582,56 @@ function draw(){
   }
   ui(sc);
 }
+
+/* ---- narration: reads each English caption aloud and holds the tour until it is finished ---- */
+let tts=null,voice='off',speaking=false,spokenKey='',ttsPaused=false;
+function capInfo(x){
+  const tt=Math.min(x,TOTAL-0.001), sc=sceneAt(tt), lt=tt-sc.start; let ci=0;
+  sc.caps.forEach((c,i)=>{ if(lt>=c[0]) ci=i; });
+  const end=ci+1<sc.caps.length?sc.start+sc.caps[ci+1][0]:sc.start+sc.d;
+  return {key:sc.n+'|'+ci,en:sc.caps[ci][1],he:sc.caps[ci][2],end};
+}
+const WS=('speechSynthesis' in window)?window.speechSynthesis:null;
+function pickVoice(lang){ try{ const vs=WS.getVoices(); return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null; }catch(e){ return null; } }
+function deviceSay(text,he,k){
+  if(!WS){ speaking=false; note(he?'אין קריינות זמינה בדפדפן הזה':'Narration isn’t available in this browser'); return; }
+  const u=new SpeechSynthesisUtterance(text); u.lang=he?'he-IL':'en-US';
+  const v=pickVoice(he?'he':'en'); if(v) u.voice=v; else if(he) note('לא נמצא קול עברי במכשיר הזה · No Hebrew voice on this device');
+  u.onend=u.onerror=()=>{ if(spokenKey===k) speaking=false; };
+  try{ WS.cancel(); WS.speak(u); }catch(e){ speaking=false; }
+}
+let noteT=0;
+function note(msg){ let m=$('spkMsg'); if(!m){ m=document.createElement('div'); m.id='spkMsg'; m.setAttribute('role','status'); $('spk').appendChild(m); }
+  m.textContent=msg; m.hidden=false; clearTimeout(noteT); noteT=setTimeout(()=>{m.hidden=true;},5000); }
+function say(info){
+  if(voice==='off') return;
+  const k=info.key; spokenKey=k; ttsPaused=false;
+  const he=voice==='he';
+  if(!(he?info.he:info.en)){ speaking=false; return; }
+  speaking=true;
+  // spoken forms: "Esc" is read as the word Escape, not as letters
+  const text=he?info.he.replace(/ה-×/g,'האיקס').replace(/×/g,'איקס').replace(/…/g,' ').replace(/\bEsc\b/g,'Escape'):info.en.replace(/×/g,'X').replace(/…/g,' ').replace(/’/g,"'").replace(/\bEsc\b/g,'Escape');
+  if(!tts){ deviceSay(text,he,k); return; }
+  tts.speak(text,{language:he?'he':'en'}).then(()=>{ if(spokenKey===k) speaking=false; },e=>{
+    if(spokenKey!==k) return;
+    if(e&&(e.code==='not_granted'||e.code==='unavailable')){ tts=null; deviceSay(text,he,k); }
+    else speaking=false;
+  });
+}
+function hush(){ const was=speaking; speaking=false; spokenKey=''; ttsPaused=false; if(was){ try{ if(tts) tts.stop(); else if(WS) WS.cancel(); }catch(e){} } }
+function setVoice(v){
+  voice=v;
+  document.querySelectorAll('#spk button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  if(v==='off'){ hush(); return; }
+  if(t>=TOTAL) t=0;
+  hush(); if(!playing) setPlay(true); say(capInfo(t));
+}
+$('spk').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setVoice(b.dataset.v===voice?'off':b.dataset.v); });
+(async()=>{
+  try{ if(window.claude&&window.claude.use) tts=await window.claude.use('tts'); }catch(e){ tts=null; }
+  if(!tts) return;
+  try{ tts.onState(({state})=>$('spk').classList.toggle('talk',state==='speaking')); }catch(e){}
+})();
 
 /* ---- timeline and buttons ---- */
 const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
@@ -518,16 +650,17 @@ function ui(sc){
   // tick labels follow the same positions; hide crowded ones
   let lastX=-99;
   tickEls.forEach((e,i)=>{ const sx=i<S.length?S.slice(0,i).reduce((a,s)=>a+s.d/TOTAL*usable+3,0):segsW; e.style.left=sx+'px';
-    const show=i===tickEls.length-1||sx-lastX>=42; e.style.visibility=show?'visible':'hidden'; if(show)lastX=sx; e.classList.toggle('on',i===idx); });
+    const show=i===tickEls.length-1||(sx-lastX>=42&&segsW-sx>=42); e.style.visibility=show?'visible':'hidden'; if(show)lastX=sx; e.classList.toggle('on',i===idx); });
   listEls.forEach((b,i)=>b.classList.toggle('on',i===idx));
   $('time').innerHTML=`${fmt(t)} <small>/ ${fmt(TOTAL)}</small>`;
   $('now').innerHTML=`Step <b>${sc.n}</b> of ${S.length}: <b>${esc(sc.t)}</b>`;
   $('tl').setAttribute('aria-valuenow',Math.floor(t)); $('tl').setAttribute('aria-valuetext',fmt(t)+', step '+sc.n+': '+sc.t);
 }
 function setPlay(p){ playing=p; if(p&&t>=TOTAL) t=0;
+  if(voice!=='off'){ const eng=tts||WS; try{ if(eng&&!p&&speaking&&!ttsPaused){ eng.pause(); ttsPaused=true; } else if(eng&&p&&ttsPaused){ eng.resume(); ttsPaused=false; } }catch(e){} }
   $('iPlay').innerHTML=p?'<path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>':(t>=TOTAL?'<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>':'<path d="M7 4l13 8-13 8z"/>');
   $('bPlay').setAttribute('aria-label',p?'Pause':'Play'); last=null; }
-function go(x){ t=Math.max(0,Math.min(TOTAL,x)); lastCap=''; draw(); }
+function go(x){ t=Math.max(0,Math.min(TOTAL,x)); lastCap=''; if(voice!=='off') hush(); draw(); }
 function stepTo(d){ const sc=sceneAt(Math.min(t,TOTAL-0.001));
   if(d<0){ go(t-sc.start>2?sc.start:S[Math.max(0,sc.n-2)].start); }
   else if(sc.n<S.length) go(S[sc.n].start); }
@@ -551,7 +684,17 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){e.preventDefault();go(0);}
 });
 function loop(ts){
-  if(playing){ if(last!==null) t+=Math.min(.1,(ts-last)/1000); last=ts;
+  if(playing){
+    if(last!==null){
+      let nt=t+Math.min(.1,(ts-last)/1000);
+      if(voice!=='off'&&!dragging){
+        const ci=capInfo(t);
+        if(spokenKey!==ci.key) say(ci);
+        else if(speaking&&nt>=ci.end-0.04) nt=Math.max(t,ci.end-0.04);
+      }
+      t=nt;
+    }
+    last=ts;
     if(t>=TOTAL){ t=TOTAL; setPlay(false); } }
   else last=null;
   draw(); requestAnimationFrame(loop);
