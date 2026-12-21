@@ -5574,13 +5574,23 @@ body.editing .thumb-link { cursor: grab; }
       guideFrame = document.createElement('iframe');
       guideFrame.title = 'How to use the gallery · איך משתמשים בגלריה';
       guideFrame.addEventListener('load', tellGuide);
-      guideFrame.src = 'guide.html?embed';
+      guideFrame.src = 'guide.html?embed&t=' + Date.now();   // the time makes the browser load the newest guide, not a saved copy
       guide.appendChild(guideFrame);
     } else if (!guide.open && guideFrame) { guideFrame.remove(); guideFrame = null; guideTall = 0; }
   });
   window.addEventListener('resize', tellGuide);
   window.addEventListener('message', function (e) {
-    if (guideFrame && e.source === guideFrame.contentWindow && e.data && e.data.guideHeight > 0) {
+    if (!guideFrame || e.source !== guideFrame.contentWindow || !e.data) return;
+    if (e.data.guideScroll) {            // 5 seconds after the start: the top of the page slides up, out of view
+      var top = guide.getBoundingClientRect().top;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (top > 6) window.scrollBy({ top: top - 6, behavior: calm ? 'auto' : 'smooth' });
+    }
+    if (e.data.guideEnd) {               // the guide is over: close the accordion
+      if (document.activeElement === guideFrame) guide.querySelector('summary').focus({ preventScroll: true });
+      guide.open = false;
+    }
+    if (e.data.guideHeight > 0) {
       // it only grows (until the width changes), so the pictures below do not jump when a caption is shorter
       if (guideWidth !== window.innerWidth) { guideWidth = window.innerWidth; guideTall = 0; }
       guideTall = Math.max(guideTall, Math.min(e.data.guideHeight, 3000));
