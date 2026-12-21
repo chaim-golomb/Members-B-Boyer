@@ -65,6 +65,7 @@
   --label-color: #8a8f98;      /* small grey labels (Phone, E-mail)  */
   --accent: #2f5d8a;           /* links, focus outline, slider       */
   --edit-color: #d97706;       /* edit mode outlines and buttons     */
+  --info-color: #16853a;       /* green "i" circle                   */
   --danger: #c62828;           /* "Delete this card" button          */
   --overlay: rgba(0, 0, 0, .78);  /* dark layer behind the pop-up    */
   --modal-bg: #ffffff;         /* pop-up background                  */
@@ -86,6 +87,7 @@
   /* ---- Sizes ---- */
   --page-max: 1200px;          /* widest the page gets               */
   --gap: 16px;                 /* space between pictures             */
+  --info-size: 16px;           /* green "i" on cards that have information */
   --logo-size: min(12vw, 110px);
   --modal-max-width: 900px;    /* widest the pop-up gets             */
   --modal-image-max: 55vh;     /* tallest the big picture gets       */
@@ -253,6 +255,21 @@ html.js .filter-wrap { display: var(--show-filter); margin: 0 0 14px; }
    the script adds "solo" or "split" and the cards are drawn as singles. */
 .item.solo .thumb-link, .item.split .thumb-link { border-radius: var(--radius-single); box-shadow: var(--shadow); }
 .item.solo::before, .item.split::before { display: none; }
+
+/* ---------- Green "i" on cards that have information ----------
+   Shown by itself on every card with text or contact details in its pop-up,
+   inside the card's top right corner, and next to "With information" in the
+   Notes list.  Size and colour are in the settings (--info-size, --info-color). */
+.item:where(:has(.textbox:not(:empty), .contact .val:not(:empty)):not(.drop-before, .drop-after))::after, .info-dot {
+  width: var(--info-size); height: var(--info-size); border-radius: 50%;
+  background: var(--info-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.4' d='M11.4 4.5l.2.1'/%3E%3Cpath stroke-width='2.8' d='M8.3 9.1c.9-.1 1.7-.4 2.4-.8-.4 2-1.2 4.2-1.3 6 0 1.3 1.4 1.1 2.7 0'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.item:where(:has(.textbox:not(:empty), .contact .val:not(:empty)):not(.drop-before, .drop-after))::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;   /* a click goes to the picture below */
+  /* follows the round corner (15%), so the circle stays inside the card */
+  top: max(2px, calc(5% - var(--info-size) * .146)); right: max(2px, calc(5% - var(--info-size) * .146));
+}
+.info-dot { flex: none; }
 
 /* ---------- Pop-up (opens with CSS :target, no script needed) ---------- */
 .modal {
@@ -2332,8 +2349,8 @@ body.editing .thumb-link { cursor: grab; }
       <a class="modal-close" href="#close" aria-label="Close · סגירה">×</a>
       <img class="modal-image" alt="Sunny Levy · סני לוי" loading="lazy" src="p/Sunny Levy.jpg">
       <div class="langs">
-        <section class="col-he" lang="he" dir="rtl"><h2 class="name name-he" data-ph="שם בעברית">סני לוי</h2><p class="textbox text-he" data-ph="טקסט בעברית">סני היא אמא לחמישה ילדים נהדרים שגדלו מצעירותם בקהילה ונשואה באושר ב״ה לדוד. עובדת בתור מעסה ודולה. בבית הכנסת אחראית על פעילויות לילדי הקהילה, ועל הציוד לאנשים שיושבים שבעה.</p></section>
-        <section class="col-en" lang="en" dir="ltr"><h2 class="name name-en" data-ph="Name in English">Sunny Levy</h2><p class="textbox text-en" data-ph="Text in English">Sunny is a mother of five wonderful children who grew up in the community from a young age and is happily married to David. She works as a masseuse and doula. At the synagogue, she is responsible for activities for the community's children and for the equipment for people who sit in shiva.</p></section>
+        <section class="col-he" lang="he" dir="rtl"><h2 class="name name-he" data-ph="שם בעברית">סני לוי</h2><p class="textbox text-he" data-ph="טקסט בעברית">סני היא אמא לחמישה ילדים נהדרים שגדלו מצעירותם בקהילה ונשואה באושר ב״ה לדוד. עובדת בתור מעסה ודולה. בבית הכנסת אחראית על פעילויות ילדי הקהילה, ועל השאלת ציוד לאנשים שיושבים שבעה.</p></section>
+        <section class="col-en" lang="en" dir="ltr"><h2 class="name name-en" data-ph="Name in English">Sunny Levy</h2><p class="textbox text-en" data-ph="Text in English">Sunny is a mother of five wonderful children who grew up in the community from a young age and is happily married to David. She works as a masseuse and doula. At the synagogue, she is responsible for activities for the community's children and for the equipment for people who are sitting Shiva.</p></section>
       </div>
       <div class="contact">
         <div class="c-phone"><span class="label">Phone</span><a class="val" data-ph="Phone"></a></div>
@@ -5027,7 +5044,7 @@ body.editing .thumb-link { cursor: grab; }
       '<label class="opt-all"><input type="checkbox" data-v="__all__"> <span class="lbl"></span> <span class="cnt">' + cards().length + '</span></label><hr>';
     noteValues.forEach(function (o, i) {
       if ((i && !o.auto && noteValues[i - 1].auto) || o.v === EMPTY) html += '<hr>';
-      html += '<label class="opt' + (o.v === EMPTY ? ' opt-empty' : '') + '"><input type="checkbox" data-i="' + i + '"> <span class="lbl"></span> <span class="cnt">' + o.count + '</span></label>';
+      html += '<label class="opt' + (o.v === EMPTY ? ' opt-empty' : '') + '"><input type="checkbox" data-i="' + i + '"> <span class="lbl"></span> ' + (o.v === T_TEXT ? '<span class="info-dot" aria-hidden="true"></span> ' : '') + '<span class="cnt">' + o.count + '</span></label>';
     });
     notesPanel.innerHTML = html;
     labelNotes();
