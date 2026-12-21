@@ -18,6 +18,8 @@
   * Each person is one <article class="item ..."> inside <main id="gallery">.
   * Colours, fonts, sizes and show/hide switches are in the SETTINGS block
     right below. You can change them without touching anything else.
+  * The how-to guide at the top is a separate file, guide.html. Keep it next
+    to this file.
   * Hidden edit mode: press Alt + Shift + E (works on a Hebrew keyboard too).
   * "Personal update" at the bottom of each pop-up is e-mailed, photo
     attached, to  UPDATE_EMAIL  (near the top of the last script) by the free
@@ -52,6 +54,7 @@
   /* ---- Pictures per row (use even numbers so couples stay together) ---- */
   --cols-desktop: 10;          /* laptops and wide screens           */
   --cols-phone: 6;             /* phones (screen 700px wide or less) */
+  --max-cols-phone: 6;         /* the most the "Per row" slider allows on phones */
   --min-thumb: 80px;           /* a picture is never narrower than this */
 
   /* ---- Colours ---- */
@@ -98,6 +101,17 @@
   --radius-box: 12px;          /* corners of boxes and the pop-up    */
   --shadow: 0 4px 7px rgba(0, 0, 0, .85);   /* picture shadow       */
 }
+/* ---- Phones (screen 700px wide or less): small pictures, close together.
+        The number per row is --cols-phone above. ---- */
+@media (max-width: 700px) {
+  :root {
+    --min-thumb: 24px;         /* a picture is never narrower than this */
+    --gap: 6px;                /* space between pictures             */
+    --shadow: 0 2px 3px rgba(0, 0, 0, .7);
+    --thumb-name-size: clamp(6px, 14cqw, 24px);   /* names where a picture is missing */
+  }
+  .gallery { --info-size: 11px; }   /* green "i" on the cards */
+}
 /* ===================== END OF SETTINGS ===================== */
 
 
@@ -128,12 +142,13 @@ a { color: var(--accent); }
 .hdr-he { text-align: right; }
 .site-header-logo { display: block; width: var(--logo-size); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
-/* ---------- Two note boxes ---------- */
-.intro { display: flex; justify-content: space-between; align-items: stretch; margin: 14px 0; }
-.intro p {
-  width: 48%; margin: 0; padding: 10px 14px; background: var(--box-bg);
-  border-radius: var(--radius-box); font-size: .95rem;
-}
+/* ---------- How-to guide (accordion) ---------- */
+.guide { margin: 14px 0; background: var(--box-bg); border-radius: var(--radius-box); overflow: hidden; }
+.guide summary { padding: 10px 14px; text-align: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.guide summary span { display: inline-block; }
+.guide summary:focus-visible { outline-offset: -3px; }
+.guide iframe { display: block; width: 100%; height: 480px; border: 0; }   /* the script fits the height to the guide */
+.guide p { margin: 0; padding: 0 14px 12px; text-align: center; }
 
 /* ---------- Filter bar (needs the script, so it is hidden without it) ---------- */
 .filter-wrap { display: none; }
@@ -189,7 +204,7 @@ html.js .filter-wrap { display: var(--show-filter); margin: 0 0 14px; }
 /* ---------- Gallery grid ----------
    The number of pictures per row is --cols.  Without the script it comes
    from the settings above; the lines below lower it on narrow screens so
-   that a picture is never narrower than 80px.  With the script, the
+   that the pictures do not get too narrow.  With the script, the
    "Per row" slider sets it.  */
 .gallery {
   --cols: var(--cols-desktop);
@@ -200,8 +215,6 @@ html.js .filter-wrap { display: var(--show-filter); margin: 0 0 14px; }
 @media (max-width: 963px) { .gallery { --cols: 8; } }
 @media (max-width: 771px) { .gallery { --cols: 6; } }
 @media (max-width: 700px) { .gallery { --cols: var(--cols-phone); } }
-@media (max-width: 579px) { .gallery { --cols: 4; } }
-@media (max-width: 387px) { .gallery { --cols: 2; } }
 
 .item { position: relative; min-width: 0; }
 .item.is-hidden { display: none; }
@@ -265,6 +278,7 @@ html.js .filter-wrap { display: var(--show-filter); margin: 0 0 14px; }
   background: var(--info-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='3.4' d='M11.4 4.5l.2.1'/%3E%3Cpath stroke-width='2.8' d='M8.3 9.1c.9-.1 1.7-.4 2.4-.8-.4 2-1.2 4.2-1.3 6 0 1.3 1.4 1.1 2.7 0'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 .item:where(:has(.textbox:not(:empty), .contact .val:not(:empty)):not(.drop-before, .drop-after))::after {
+  width: min(var(--info-size), 30%); height: auto; aspect-ratio: 1;    /* smaller on very small pictures */
   content: ""; position: absolute; z-index: 1; pointer-events: none;   /* a click goes to the picture below */
   /* follows the round corner (15%), so the circle stays inside the card */
   top: max(2px, calc(5% - var(--info-size) * .146)); right: max(2px, calc(5% - var(--info-size) * .146));
@@ -287,7 +301,11 @@ body:has(.modal:target) { overflow: hidden; }
 .modal-close {
   position: sticky; top: 8px; margin: 8px -12px 0 auto; width: 36px; height: 36px; border-radius: 50%;   /* sticky: stays in view while the pop-up scrolls */
   display: flex; align-items: center; justify-content: center; text-decoration: none;
-  background: #222; color: #fff; font-size: 24px; line-height: 1; z-index: 2;
+  background: #222; color: #fff; font-size: 0; z-index: 2;   /* the x is drawn below, so it is centred with every font */
+}
+.modal-close::before {
+  content: ""; width: 14px; height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 2l10 10M12 2L2 12'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 .modal-image {
   display: var(--show-modal-image);
@@ -413,7 +431,7 @@ body.editing .thumb-link { cursor: grab; }
 .item.drop-after::after  { right: calc(var(--gap) / -2 - 3px); }
 
 @media (max-width: 700px) {
-  .intro p { font-size: .85rem; padding: 8px 10px; }
+  .thumb-names::before, .thumb-names::after { display: none; }   /* no room for "No picture yet" in a small box */
   .fbox input[type="text"], .notes-box input[type="text"] { width: min(290px, 92vw); }
 }
 </style>
@@ -432,11 +450,11 @@ body.editing .thumb-link { cursor: grab; }
 
 <div class="page">
 
-  <!-- Two note boxes -->
-  <div class="intro">
-    <p lang="en">Get to know the community members. Click on a picture and discover the name and sometimes additional details.</p>
-    <p lang="he" dir="rtl">הכר את חברי הקהילה. הקלק על תמונה וגלה את השם ולפעמים פרטים נוספים.</p>
-  </div>
+  <!-- How-to guide: the file guide.html, loaded only when this is opened -->
+  <details class="guide" id="guide">
+    <summary><span lang="en">How to use the gallery</span> · <span lang="he" dir="rtl">איך משתמשים בגלריה</span></summary>
+    <noscript><p><a href="guide.html">Open the guide · פתיחת המדריך</a></p></noscript>
+  </details>
 
   <!-- Filter bar (works only with the script; hidden without it) -->
   <div class="filter-wrap" role="search" aria-label="Filter members">
@@ -5181,7 +5199,10 @@ body.editing .thumb-link { cursor: grab; }
     var phone = window.matchMedia && window.matchMedia(PHONE_WIDTH).matches;
     return phone ? cssNumber('--cols-phone', 6) : cssNumber('--cols-desktop', 10);
   }
+  var COLS_MAX = colsRange.getAttribute('max');     // the slider's end on computers
   function fitCols() {
+    var phone = window.matchMedia && window.matchMedia(PHONE_WIDTH).matches;
+    colsRange.max = phone ? cssNumber('--max-cols-phone', 6) : COLS_MAX;
     if (!colsTouched) colsRange.value = defaultCols();
     var want = +colsRange.value;
     var use = want;
@@ -5539,6 +5560,33 @@ body.editing .thumb-link { cursor: grab; }
     }
     return Promise.resolve(old());
   }
+
+  /* =================================================================
+     HOW-TO GUIDE  -  guide.html is loaded when the accordion is opened
+     and removed (so it stops playing) when it is closed.
+     ================================================================= */
+  var guide = document.getElementById('guide'), guideFrame = null, guideTall = 0, guideWidth = 0;
+  function tellGuide() {                 // the guide fits its picture to the height of this window
+    if (guideFrame && guideFrame.contentWindow) guideFrame.contentWindow.postMessage({ guideWindow: window.innerHeight }, '*');
+  }
+  guide.addEventListener('toggle', function () {
+    if (guide.open && !guideFrame) {
+      guideFrame = document.createElement('iframe');
+      guideFrame.title = 'How to use the gallery · איך משתמשים בגלריה';
+      guideFrame.addEventListener('load', tellGuide);
+      guideFrame.src = 'guide.html?embed';
+      guide.appendChild(guideFrame);
+    } else if (!guide.open && guideFrame) { guideFrame.remove(); guideFrame = null; guideTall = 0; }
+  });
+  window.addEventListener('resize', tellGuide);
+  window.addEventListener('message', function (e) {
+    if (guideFrame && e.source === guideFrame.contentWindow && e.data && e.data.guideHeight > 0) {
+      // it only grows (until the width changes), so the pictures below do not jump when a caption is shorter
+      if (guideWidth !== window.innerWidth) { guideWidth = window.innerWidth; guideTall = 0; }
+      guideTall = Math.max(guideTall, Math.min(e.data.guideHeight, 3000));
+      guideFrame.style.height = guideTall + 'px';
+    }
+  });
 
   /* =================================================================
      EDIT MODE
@@ -6011,6 +6059,10 @@ body.editing .thumb-link { cursor: grab; }
     ['style', 'dir', 'lang'].forEach(function (a) { clone.querySelector('#notesPanel').removeAttribute(a); });   // set by the script when the list opens
     clone.querySelector('#count').textContent = '';
     clone.querySelector('#colsOut').textContent = '10';
+    clone.querySelector('#colsRange').setAttribute('max', COLS_MAX);
+    // the how-to guide is saved closed
+    clone.querySelector('#guide').removeAttribute('open');
+    $$('#guide iframe', clone).forEach(function (el) { el.remove(); });
     // picture variables: only for the cards that were kept
     var vars = [];
     shown.forEach(function (c) {
