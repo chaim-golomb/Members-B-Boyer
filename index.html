@@ -147,12 +147,20 @@ a { color: var(--accent); }
 .site-header-logo { display: block; width: var(--logo-size); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
 /* ---------- How-to guide (accordion) ---------- */
-.guide { margin: 14px 0; background: var(--box-bg); border-radius: var(--radius-box); overflow: hidden; }
-.guide summary { padding: 10px 14px; text-align: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.guide { margin: 14px 0; }
+/* The line that opens the guide looks like a button */
+.guide summary {
+  width: fit-content; max-width: 100%; margin: 0 auto; padding: 10px 24px;
+  border-radius: 999px; background: var(--accent); color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .4);
+  text-align: center; font-weight: 600; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.guide summary:hover { filter: brightness(.88); }
+.guide summary:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
 .guide summary span { display: inline-block; }
-.guide summary:focus-visible { outline-offset: -3px; }
-.guide iframe { display: block; width: 100%; height: 480px; border: 0; }   /* the script fits the height to the guide */
-.guide p { margin: 0; padding: 0 14px 12px; text-align: center; }
+.guide summary:focus-visible { outline-color: #fff; }
+.guide iframe { display: block; width: 100%; height: 480px; margin-top: 12px; border: 0; border-radius: var(--radius-box); background: var(--box-bg); }   /* the script fits the height to the guide */
+.guide p { margin: 12px 0 0; padding: 10px 14px; text-align: center; background: var(--box-bg); border-radius: var(--radius-box); }
 
 /* ---------- Filter bar (needs the script, so it is hidden without it) ---------- */
 .filter-wrap { display: none; }
@@ -468,7 +476,7 @@ body.editing .thumb-link { cursor: grab; }
         <button type="button" class="clear-btn" id="nameClear" aria-label="Clear name filter">×</button>
       </div>
       <div class="fbox notes-box">
-        <input id="notesFilter" type="text" readonly="" autocomplete="off" placeholder="Filter by notes · סינון לפי הערות" aria-label="Filter by notes" aria-haspopup="true" aria-expanded="true" aria-controls="notesPanel" title="" class="">
+        <input id="notesFilter" type="text" readonly="" autocomplete="off" placeholder="Filter by notes · סינון לפי הערות" aria-label="Filter by notes" aria-haspopup="true" aria-expanded="false" aria-controls="notesPanel" title="" class="">
         <button type="button" class="clear-btn" id="notesClear" aria-label="Clear notes filter" hidden="">×</button>
         <div class="notes-panel" id="notesPanel" role="group" aria-label="Notes values" hidden=""></div>
       </div>
@@ -523,7 +531,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Moria-Ilan" data-person="moria-ilan" data-couple="c1" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Moria-Ilan" data-person="moria-ilan" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c1">
   <a class="thumb-link" href="#p3" aria-label="Open Moria Ilan · מוריה אילן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Moria Ilan.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מוריה אילן</span><span class="tn-en" lang="en" dir="ltr">Moria Ilan</span></span></a>
   <div class="modal" id="p3">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -543,7 +551,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Asaf-Ilan" data-person="asaf-ilan" data-couple="c1" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Asaf-Ilan" data-person="asaf-ilan" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c1">
   <a class="thumb-link" href="#p4" aria-label="Open Asaf Ilan · אסף אילן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Asaf Ilan.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אסף אילן</span><span class="tn-en" lang="en" dir="ltr">Asaf Ilan</span></span></a>
   <div class="modal" id="p4">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -563,7 +571,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Miryam-Engelman" data-person="new-person-21" data-couple="c2" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Miryam-Engelman" data-person="new-person-21" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c2">
   <a class="thumb-link" href="#p5" aria-label="Open Miryam Engelman · מרים אנגלמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Miryam Engelman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מרים אנגלמן</span><span class="tn-en" lang="en" dir="ltr">Miryam Engelman</span></span></a>
   <div class="modal" id="p5">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -583,7 +591,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Aharon-Engelman" data-person="new-person-20" data-couple="c2" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Rabbi-Aharon-Engelman" data-person="new-person-20" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c2">
   <a class="thumb-link" href="#p6" aria-label="Open Rabbi Aharon Engelman · הרב אהרן אנגלמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Aharon Engelman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב אהרן אנגלמן</span><span class="tn-en" lang="en" dir="ltr">Rabbi Aharon Engelman</span></span></a>
   <div class="modal" id="p6">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -603,7 +611,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Leonard-Beeri" data-person="new-person-59" data-couple="c3" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Leonard-Beeri" data-person="new-person-59" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c3">
   <a class="thumb-link" href="#p7" aria-label="Open Leonard Be'eri · אליעזר בארי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Leonard Be'eri1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אליעזר בארי</span><span class="tn-en" lang="en" dir="ltr">Leonard Be'eri</span></span></a>
   <div class="modal" id="p7">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -623,7 +631,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Shira-Beeri" data-person="new-person-60" data-couple="c3" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Shira-Beeri" data-person="new-person-60" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c3">
   <a class="thumb-link" href="#p8" aria-label="Open Shira Be'eri · שירה בארי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Shira Be'eri.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שירה בארי</span><span class="tn-en" lang="en" dir="ltr">Shira Be'eri</span></span></a>
   <div class="modal" id="p8">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -643,7 +651,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sara-Baumol" data-person="new-person-79" data-couple="c4" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Sara-Baumol" data-person="new-person-79" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c4">
   <a class="thumb-link" href="#p9" aria-label="Open Sara Baumol · שרה בוימל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sara Baumol1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרה בוימל</span><span class="tn-en" lang="en" dir="ltr">Sara Baumol</span></span></a>
   <div class="modal" id="p9">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -663,7 +671,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yossi-Baumol" data-person="new-person-77" data-couple="c4" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Yossi-Baumol" data-person="new-person-77" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c4">
   <a class="thumb-link" href="#p10" aria-label="Open Yossi Baumol · יוסי בוימל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yossi Baumol1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יוסי בוימל</span><span class="tn-en" lang="en" dir="ltr">Yossi Baumol</span></span></a>
   <div class="modal" id="p10">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -683,7 +691,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Yaakov-Buchris" data-person="new-person-50" data-couple="c5" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Yaakov-Buchris" data-person="new-person-50" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c5">
   <a class="thumb-link" href="#p11" aria-label="Open Yaakov Buchris · יעקב בוכריס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yaakov Buchris.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יעקב בוכריס</span><span class="tn-en" lang="en" dir="ltr">Yaakov Buchris</span></span></a>
   <div class="modal" id="p11">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -703,7 +711,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yochi-Buchris" data-person="new-person-51" data-couple="c5" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Yochi-Buchris" data-person="new-person-51" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c5">
   <a class="thumb-link" href="#p12" aria-label="Open Yochi Buchris · יוכי בוכריס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yochi Buchris.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יוכי בוכריס</span><span class="tn-en" lang="en" dir="ltr">Yochi Buchris</span></span></a>
   <div class="modal" id="p12">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -723,7 +731,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Chaya-Bomash" data-person="new-person-150" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c82">
+<article class="item frame-left" id="Chaya-Bomash" data-person="new-person-150" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c6">
   <a class="thumb-link" href="#p215" aria-label="Open Chaya Bomash · חיה בומש" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חיה בומש</span><span class="tn-en" lang="en" dir="ltr">Chaya Bomash</span></span></a>
   <div class="modal" id="p215">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -743,7 +751,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yedidya-Bomash" data-person="new-person-149" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c82">
+<article class="item frame-right" id="Yedidya-Bomash" data-person="new-person-149" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c6">
   <a class="thumb-link" href="#p214" aria-label="Open Yedidya Bomash · ידידיה בומש" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ידידיה בומש</span><span class="tn-en" lang="en" dir="ltr">Yedidya Bomash</span></span></a>
   <div class="modal" id="p214">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -763,7 +771,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Joel-Bigman" data-person="new-person-11" data-couple="c6" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Joel-Bigman" data-person="new-person-11" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c7">
   <a class="thumb-link" href="#p13" aria-label="Open Joel Bigman · יואל ביגמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Joel Bigman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יואל ביגמן</span><span class="tn-en" lang="en" dir="ltr">Joel Bigman</span></span></a>
   <div class="modal" id="p13">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -783,7 +791,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Zahava-Bigman" data-person="new-person-12" data-couple="c6" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Zahava-Bigman" data-person="new-person-12" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c7">
   <a class="thumb-link" href="#p14" aria-label="Open Zahava Bigman · זהבה ביגמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Zahava Bigman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">זהבה ביגמן</span><span class="tn-en" lang="en" dir="ltr">Zahava Bigman</span></span></a>
   <div class="modal" id="p14">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -803,7 +811,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Victoria-Miriam-Berdugo" data-person="new-person-4" data-couple="c7" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Victoria-Miriam-Berdugo" data-person="new-person-4" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c8">
   <a class="thumb-link" href="#p15" aria-label="Open Victoria Miriam Berdugo · ויקטוריה מרים בירדוגו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Victoria Miriam Berdugo.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ויקטוריה מרים בירדוגו</span><span class="tn-en" lang="en" dir="ltr">Victoria Miriam Berdugo</span></span></a>
   <div class="modal" id="p15">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -823,7 +831,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Yehuda-Berdugo" data-person="rabbi-yehuda-bardugo" data-couple="c7" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Rabbi-Yehuda-Berdugo" data-person="rabbi-yehuda-bardugo" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c8">
   <a class="thumb-link" href="#p16" aria-label="Open Rabbi Yehuda Berdugo · הרב יהודה בירדוגו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yehuda Berdugo1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב יהודה בירדוגו</span><span class="tn-en" lang="en" dir="ltr">Rabbi Yehuda Berdugo</span></span></a>
   <div class="modal" id="p16">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -843,7 +851,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Rivka-Blau" data-person="new-person-138" data-couple="c8" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Rivka-Blau" data-person="new-person-138" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c9">
   <a class="thumb-link" href="#p17" aria-label="Open Rivka Blau · רבקה בלאו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">רבקה בלאו</span><span class="tn-en" lang="en" dir="ltr">Rivka Blau</span></span></a>
   <div class="modal" id="p17">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -863,7 +871,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Yosef-Blau" data-person="rabbi-yosef-blau" data-couple="c8" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Rabbi-Yosef-Blau" data-person="rabbi-yosef-blau" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c9">
   <a class="thumb-link" href="#p18" aria-label="Open Rabbi Yosef Blau · הרב יוסף בלאו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yosef Blau.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב יוסף בלאו</span><span class="tn-en" lang="en" dir="ltr">Rabbi Yosef Blau</span></span></a>
   <div class="modal" id="p18">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -883,7 +891,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Lea-Bloch" data-person="lea-bloch" data-couple="c9" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Lea-Bloch" data-person="lea-bloch" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c10">
   <a class="thumb-link" href="#p19" aria-label="Open Lea Bloch · לאה בלוק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Lea Bloch.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">לאה בלוק</span><span class="tn-en" lang="en" dir="ltr">Lea Bloch</span></span></a>
   <div class="modal" id="p19">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -903,7 +911,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Ellis-Bloch" data-person="rabbi-ellis-bloch" data-couple="c9" data-notes="שיעור, עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Rabbi-Ellis-Bloch" data-person="rabbi-ellis-bloch" data-notes="שיעור, עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c10">
   <a class="thumb-link" href="#p20" aria-label="Open Rabbi Ellis Bloch · הרב אליס בלוק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ellis Bloch.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב אליס בלוק</span><span class="tn-en" lang="en" dir="ltr">Rabbi Ellis Bloch</span></span></a>
   <div class="modal" id="p20">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -963,7 +971,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Karyn-Blass" data-person="new-person-49" data-couple="c10" data-notes="שימוש באולם בית הכנסת לארועים, עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Karyn-Blass" data-person="new-person-49" data-notes="שימוש באולם בית הכנסת לארועים, עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c11">
   <a class="thumb-link" href="#p23" aria-label="Open Karyn Blass · קרן בלס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Karyn Blass2.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">קרן בלס</span><span class="tn-en" lang="en" dir="ltr">Karyn Blass</span></span></a>
   <div class="modal" id="p23">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -983,7 +991,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Asher-Blass" data-person="asher-blass" data-couple="c10" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Asher-Blass" data-person="asher-blass" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c11">
   <a class="thumb-link" href="#p24" aria-label="Open Asher Blass · אשר בלס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Asher Blass.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אשר בלס</span><span class="tn-en" lang="en" dir="ltr">Asher Blass</span></span></a>
   <div class="modal" id="p24">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1003,7 +1011,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Orna-Yoeli-Benbenisty" data-person="new-person-131" data-couple="c11" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Orna-Yoeli-Benbenisty" data-person="new-person-131" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c12">
   <a class="thumb-link" href="#p25" aria-label="Open Orna Yoeli Benbenisty · אורנה יואלי בנבנישתי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אורנה יואלי בנבנישתי</span><span class="tn-en" lang="en" dir="ltr">Orna Yoeli Benbenisty</span></span></a>
   <div class="modal" id="p25">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1023,7 +1031,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Nisim-Benbenisty" data-person="new-person-130" data-couple="c11" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Nisim-Benbenisty" data-person="new-person-130" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c12">
   <a class="thumb-link" href="#p26" aria-label="Open Nisim Benbenisty · ניסים בנבנישתי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ניסים בנבנישתי</span><span class="tn-en" lang="en" dir="ltr">Nisim Benbenisty</span></span></a>
   <div class="modal" id="p26">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1043,7 +1051,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Efrat-Bartov" data-person="efrat-bartov" data-couple="c12" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Efrat-Bartov" data-person="efrat-bartov" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c13">
   <a class="thumb-link" href="#p27" aria-label="Open Efrat Bartov · אפרת ברטוב" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Efrat Bartov.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אפרת ברטוב</span><span class="tn-en" lang="en" dir="ltr">Efrat Bartov</span></span></a>
   <div class="modal" id="p27">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1063,7 +1071,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Ariel-Bartov" data-person="ariel-bartov" data-couple="c12" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Ariel-Bartov" data-person="ariel-bartov" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c13">
   <a class="thumb-link" href="#p28" aria-label="Open Ariel Bartov · אריאל ברטוב" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ariel Bartov.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אריאל ברטוב</span><span class="tn-en" lang="en" dir="ltr">Ariel Bartov</span></span></a>
   <div class="modal" id="p28">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1083,7 +1091,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Neomi-Bernheim" data-person="new-person-125" data-couple="c13" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Neomi-Bernheim" data-person="new-person-125" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c14">
   <a class="thumb-link" href="#p29" aria-label="Open Neomi Bernheim · נעמי ברנהיים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">נעמי ברנהיים</span><span class="tn-en" lang="en" dir="ltr">Neomi Bernheim</span></span></a>
   <div class="modal" id="p29">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1103,7 +1111,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Laurence-Bernheim" data-person="new-person-124" data-couple="c13" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Laurence-Bernheim" data-person="new-person-124" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c14">
   <a class="thumb-link" href="#p30" aria-label="Open Laurence Bernheim · לורנס ברנהיים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">לורנס ברנהיים</span><span class="tn-en" lang="en" dir="ltr">Laurence Bernheim</span></span></a>
   <div class="modal" id="p30">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1163,7 +1171,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sari-Jacobs" data-person="new-person-73" data-couple="c14" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Sari-Jacobs" data-person="new-person-73" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c15">
   <a class="thumb-link" href="#p33" aria-label="Open Sari Jacobs · שרי ג'יקובס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sari Jacobs.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרי ג'יקובס</span><span class="tn-en" lang="en" dir="ltr">Sari Jacobs</span></span></a>
   <div class="modal" id="p33">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1183,7 +1191,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="David-Jacobs" data-person="new-person-74" data-couple="c14" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="David-Jacobs" data-person="new-person-74" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c15">
   <a class="thumb-link" href="#p34" aria-label="Open David Jacobs · דוד ג'יקובס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/David Jacobs.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד ג'יקובס</span><span class="tn-en" lang="en" dir="ltr">David Jacobs</span></span></a>
   <div class="modal" id="p34">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1203,7 +1211,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Minda-Garr" data-person="minda-garr" data-couple="c15" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Minda-Garr" data-person="minda-garr" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c16">
   <a class="thumb-link" href="#p35" aria-label="Open Minda Garr · מינדה גאר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Minda Garr.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מינדה גאר</span><span class="tn-en" lang="en" dir="ltr">Minda Garr</span></span></a>
   <div class="modal" id="p35">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1223,7 +1231,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Aharon-Garr" data-person="aharon-garr" data-couple="c15" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Rabbi-Aharon-Garr" data-person="aharon-garr" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c16">
   <a class="thumb-link" href="#p36" aria-label="Open Rabbi Aharon Garr · הרב אהרן גאר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Aharon Garr.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב אהרן גאר</span><span class="tn-en" lang="en" dir="ltr">Rabbi Aharon Garr</span></span></a>
   <div class="modal" id="p36">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1243,7 +1251,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Eitan-Gavson" data-person="new-person-9" data-couple="c16" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Eitan-Gavson" data-person="new-person-9" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c17">
   <a class="thumb-link" href="#p37" aria-label="Open Eitan Gavson · איתן גבסון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Eitan Gavson.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">איתן גבסון</span><span class="tn-en" lang="en" dir="ltr">Eitan Gavson</span></span></a>
   <div class="modal" id="p37">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1263,7 +1271,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Hannah-Gavson" data-person="new-person-10" data-couple="c16" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Hannah-Gavson" data-person="new-person-10" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c17">
   <a class="thumb-link" href="#p38" aria-label="Open Hannah Gavson · חנה גבסון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Hannah Gavson.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חנה גבסון</span><span class="tn-en" lang="en" dir="ltr">Hannah Gavson</span></span></a>
   <div class="modal" id="p38">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1323,7 +1331,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Mark-Goldberg" data-person="mark-goldberg" data-couple="c17" data-notes="חבר ועד, עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Mark-Goldberg" data-person="mark-goldberg" data-notes="חבר ועד, עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c18">
   <a class="thumb-link" href="#p41" aria-label="Open Mark Goldberg · מארק גולדברג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Mark Goldberg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מארק גולדברג</span><span class="tn-en" lang="en" dir="ltr">Mark Goldberg</span></span></a>
   <div class="modal" id="p41">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1343,7 +1351,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Carol-Goldberg" data-person="carol-goldberg" data-couple="c17" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Carol-Goldberg" data-person="carol-goldberg" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c18">
   <a class="thumb-link" href="#p42" aria-label="Open Carol Goldberg · קרול גולדברג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Carol Goldberg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">קרול גולדברג</span><span class="tn-en" lang="en" dir="ltr">Carol Goldberg</span></span></a>
   <div class="modal" id="p42">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1403,7 +1411,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Estie-Gumpertz" data-person="new-person-98" data-couple="c18" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Estie-Gumpertz" data-person="new-person-98" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c19">
   <a class="thumb-link" href="#p45" aria-label="Open Estie Gumpertz · אסתי גומפרץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אסתי גומפרץ</span><span class="tn-en" lang="en" dir="ltr">Estie Gumpertz</span></span></a>
   <div class="modal" id="p45">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1423,7 +1431,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Eddie-Geller" data-person="new-person-96" data-couple="c18" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Eddie-Geller" data-person="new-person-96" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c19">
   <a class="thumb-link" href="#p46" aria-label="Open Eddie Geller · אדי גלר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אדי גלר</span><span class="tn-en" lang="en" dir="ltr">Eddie Geller</span></span></a>
   <div class="modal" id="p46">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1443,7 +1451,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Daniel-Gordon" data-person="daniel-gordon" data-couple="c19" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Daniel-Gordon" data-person="daniel-gordon" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c20">
   <a class="thumb-link" href="#p47" aria-label="Open Daniel Gordon · דניאל גורדון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Daniel Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דניאל גורדון</span><span class="tn-en" lang="en" dir="ltr">Daniel Gordon</span></span></a>
   <div class="modal" id="p47">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1463,7 +1471,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yona-Gordon" data-person="yona-gordon" data-couple="c19" data-notes="חברת ועד, עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Yona-Gordon" data-person="yona-gordon" data-notes="חברת ועד, עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c20">
   <a class="thumb-link" href="#p48" aria-label="Open Yona Gordon · יונה גורדון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yona Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יונה גורדון</span><span class="tn-en" lang="en" dir="ltr">Yona Gordon</span></span></a>
   <div class="modal" id="p48">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1483,7 +1491,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Maayan-Gordon" data-person="maayan-gordon" data-couple="c20" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Maayan-Gordon" data-person="maayan-gordon" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c21">
   <a class="thumb-link" href="#p49" aria-label="Open Maayan Gordon · מעיין גורדון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Maayan Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מעיין גורדון</span><span class="tn-en" lang="en" dir="ltr">Maayan Gordon</span></span></a>
   <div class="modal" id="p49">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1503,7 +1511,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Benjamin-Gordon" data-person="benjamin-gordon" data-couple="c20" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Benjamin-Gordon" data-person="benjamin-gordon" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c21">
   <a class="thumb-link" href="#p50" aria-label="Open Benjamin Gordon · בנג'מין גורדון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Benjamin Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בנג'מין גורדון</span><span class="tn-en" lang="en" dir="ltr">Benjamin Gordon</span></span></a>
   <div class="modal" id="p50">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1523,7 +1531,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Yosi-Gordon-Solove" data-person="yosi-gordon" data-couple="c21" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Yosi-Gordon-Solove" data-person="yosi-gordon" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c22">
   <a class="thumb-link" href="#p51" aria-label="Open Yosi Gordon-Solove · יוסי גורדון-סולוב" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yosi Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יוסי גורדון-סולוב</span><span class="tn-en" lang="en" dir="ltr">Yosi Gordon-Solove</span></span></a>
   <div class="modal" id="p51">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1543,7 +1551,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rina-Gordon" data-person="rina-gordon" data-couple="c21" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Rina-Gordon" data-person="rina-gordon" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c22">
   <a class="thumb-link" href="#p52" aria-label="Open Rina Gordon · רינה גורדון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Rina Gordon.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">רינה גורדון</span><span class="tn-en" lang="en" dir="ltr">Rina Gordon</span></span></a>
   <div class="modal" id="p52">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1603,7 +1611,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Keren-Greenblat" data-person="new-person-146" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c80">
+<article class="item frame-left" id="Keren-Greenblat" data-person="new-person-146" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c23">
   <a class="thumb-link" href="#p211" aria-label="Open Keren Greenblat · קרן גרינבלט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">קרן גרינבלט</span><span class="tn-en" lang="en" dir="ltr">Keren Greenblat</span></span></a>
   <div class="modal" id="p211">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1623,7 +1631,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jacov-Greenblatt" data-person="jacov-greenblatt" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c80">
+<article class="item frame-right" id="Jacov-Greenblatt" data-person="jacov-greenblatt" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c23">
   <a class="thumb-link" href="#p55" aria-label="Open Jacov Greenblatt · יעקב גרינבלט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jacob Greenblatt.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יעקב גרינבלט</span><span class="tn-en" lang="en" dir="ltr">Jacov Greenblatt</span></span></a>
   <div class="modal" id="p55">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1643,7 +1651,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Chaya-Greenfield" data-person="new-person-88" data-couple="c22" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Chaya-Greenfield" data-person="new-person-88" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c24">
   <a class="thumb-link" href="#p57" aria-label="Open Chaya Greenfield · חיה גרינפלד" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Chaya Greenfield.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חיה גרינפלד</span><span class="tn-en" lang="en" dir="ltr">Chaya Greenfield</span></span></a>
   <div class="modal" id="p57">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1663,7 +1671,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Dave-Greenfield" data-person="new-person-85" data-couple="c22" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Dave-Greenfield" data-person="new-person-85" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c24">
   <a class="thumb-link" href="#p58" aria-label="Open Dave Greenfield · דייב גרינפלד" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Dave Greenfield.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דייב גרינפלד</span><span class="tn-en" lang="en" dir="ltr">Dave Greenfield</span></span></a>
   <div class="modal" id="p58">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1683,7 +1691,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Hailey-Dilman" data-person="new-person-113" data-couple="c23" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Hailey-Dilman" data-person="new-person-113" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c25">
   <a class="thumb-link" href="#p59" aria-label="Open Hailey Dilman · הילי דילמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הילי דילמן</span><span class="tn-en" lang="en" dir="ltr">Hailey Dilman</span></span></a>
   <div class="modal" id="p59">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1703,7 +1711,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jeremy-Sharon" data-person="new-person-112" data-couple="c23" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Jeremy-Sharon" data-person="new-person-112" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c25">
   <a class="thumb-link" href="#p60" aria-label="Open Jeremy Sharon · ג'רמי שרון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'רמי שרון</span><span class="tn-en" lang="en" dir="ltr">Jeremy Sharon</span></span></a>
   <div class="modal" id="p60">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1723,7 +1731,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Larry-Haber" data-person="new-person-5" data-couple="c24" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Larry-Haber" data-person="new-person-5" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c26">
   <a class="thumb-link" href="#p61" aria-label="Open Larry Haber · לרי הבר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Larry Haber.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">לרי הבר</span><span class="tn-en" lang="en" dir="ltr">Larry Haber</span></span></a>
   <div class="modal" id="p61">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1743,7 +1751,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Ricki-Haber" data-person="new-person-44" data-couple="c24" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Ricki-Haber" data-person="new-person-44" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c26">
   <a class="thumb-link" href="#p62" aria-label="Open Ricki Haber · ריקי הבר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ricki Haber.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ריקי הבר</span><span class="tn-en" lang="en" dir="ltr">Ricki Haber</span></span></a>
   <div class="modal" id="p62">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1763,7 +1771,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Ben-Hadi" data-person="new-person-69" data-couple="c25" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Ben-Hadi" data-person="new-person-69" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c27">
   <a class="thumb-link" href="#p63" aria-label="Open Ben Hadi · בן הדי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ben Hadi1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בן הדי</span><span class="tn-en" lang="en" dir="ltr">Ben Hadi</span></span></a>
   <div class="modal" id="p63">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1783,7 +1791,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Becky-Bierman" data-person="new-person-70" data-couple="c25" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Becky-Bierman" data-person="new-person-70" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c27">
   <a class="thumb-link" href="#p64" aria-label="Open Becky Bierman · בקי בירמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Becky Bierman1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בקי בירמן</span><span class="tn-en" lang="en" dir="ltr">Becky Bierman</span></span></a>
   <div class="modal" id="p64">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1843,7 +1851,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Tamar-Hordes" data-person="new-person-148" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c81">
+<article class="item frame-left" id="Tamar-Hordes" data-person="new-person-148" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c28">
   <a class="thumb-link" href="#p213" aria-label="Open Tamar Hordes · תמר הורדס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">תמר הורדס</span><span class="tn-en" lang="en" dir="ltr">Tamar Hordes</span></span></a>
   <div class="modal" id="p213">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1863,7 +1871,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Amihai-Hordes" data-person="new-person-147" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c81">
+<article class="item frame-right" id="Amihai-Hordes" data-person="new-person-147" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c28">
   <a class="thumb-link" href="#p212" aria-label="Open Amihai Hordes · עמיחי הורדס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">עמיחי הורדס</span><span class="tn-en" lang="en" dir="ltr">Amihai Hordes</span></span></a>
   <div class="modal" id="p212">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1883,7 +1891,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sharon-Hirsch" data-person="sharon-hirsch" data-couple="c26" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Sharon-Hirsch" data-person="sharon-hirsch" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c29">
   <a class="thumb-link" href="#p67" aria-label="Open Sharon Hirsch · שרון הירש" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sharon Hirsch.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרון הירש</span><span class="tn-en" lang="en" dir="ltr">Sharon Hirsch</span></span></a>
   <div class="modal" id="p67">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -1903,7 +1911,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Harry-Hirsch" data-person="harry-hirsch" data-couple="c26" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Harry-Hirsch" data-person="harry-hirsch" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c29">
   <a class="thumb-link" href="#p68" aria-label="Open Harry Hirsch · הרי הירש" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Harry Hirsch.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרי הירש</span><span class="tn-en" lang="en" dir="ltr">Harry Hirsch</span></span></a>
   <div class="modal" id="p68">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2003,7 +2011,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Shimshon-Salzman" data-person="new-person-66" data-couple="c79" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Shimshon-Salzman" data-person="new-person-66" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c30">
   <a class="thumb-link" href="#p72" aria-label="Open Shimshon Salzman · שמשון זלצמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Shimshon Salzman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שמשון זלצמן</span><span class="tn-en" lang="en" dir="ltr">Shimshon Salzman</span></span></a>
   <div class="modal" id="p72">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2023,7 +2031,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Eva-Salzman" data-person="new-person-145" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c79">
+<article class="item frame-right" id="Eva-Salzman" data-person="new-person-145" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c30">
   <a class="thumb-link" href="#p210" aria-label="Open Eva Salzman · חוה זלצמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חוה זלצמן</span><span class="tn-en" lang="en" dir="ltr">Eva Salzman</span></span></a>
   <div class="modal" id="p210">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2043,7 +2051,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Aliza-Zeff" data-person="new-person-123" data-couple="c27" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Aliza-Zeff" data-person="new-person-123" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c31">
   <a class="thumb-link" href="#p73" aria-label="Open Aliza Zeff · עליזה זף" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">עליזה זף</span><span class="tn-en" lang="en" dir="ltr">Aliza Zeff</span></span></a>
   <div class="modal" id="p73">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2063,7 +2071,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Todd-Zeff" data-person="new-person-122" data-couple="c27" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Rabbi-Todd-Zeff" data-person="new-person-122" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c31">
   <a class="thumb-link" href="#p74" aria-label="Open Rabbi Todd Zeff · הרב טוד זף" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב טוד זף</span><span class="tn-en" lang="en" dir="ltr">Rabbi Todd Zeff</span></span></a>
   <div class="modal" id="p74">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2123,7 +2131,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Limor-Tal" data-person="new-person-144" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c78">
+<article class="item frame-left" id="Limor-Tal" data-person="new-person-144" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c32">
   <a class="thumb-link" href="#p209" aria-label="Open Limor Tal · לימור טל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">לימור טל</span><span class="tn-en" lang="en" dir="ltr">Limor Tal</span></span></a>
   <div class="modal" id="p209">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2143,7 +2151,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Moshe-Tal" data-person="new-person-40" data-couple="c78" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Moshe-Tal" data-person="new-person-40" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c32">
   <a class="thumb-link" href="#p76" aria-label="Open Moshe Tal · משה טל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Moshe Tal.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">משה טל</span><span class="tn-en" lang="en" dir="ltr">Moshe Tal</span></span></a>
   <div class="modal" id="p76">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2203,7 +2211,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sylvi-Yehoshafat" data-person="sylvi-yehoshafat" data-couple="c28" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Sylvi-Yehoshafat" data-person="sylvi-yehoshafat" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c33">
   <a class="thumb-link" href="#p79" aria-label="Open Sylvi Yehoshafat · סילבי יהושפט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sylvi Yehoshafat4.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סילבי יהושפט</span><span class="tn-en" lang="en" dir="ltr">Sylvi Yehoshafat</span></span></a>
   <div class="modal" id="p79">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2223,7 +2231,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Eldad-Yehoshafat" data-person="eldad-yehoshaphat" data-couple="c28" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Eldad-Yehoshafat" data-person="eldad-yehoshaphat" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c33">
   <a class="thumb-link" href="#p80" aria-label="Open Eldad Yehoshafat · אלדד יהושפט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Eldad Yehoshafat4.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אלדד יהושפט</span><span class="tn-en" lang="en" dir="ltr">Eldad Yehoshafat</span></span></a>
   <div class="modal" id="p80">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2283,7 +2291,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Shaiel-Yitzchak" data-person="new-person-31" data-couple="c29" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Shaiel-Yitzchak" data-person="new-person-31" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c34">
   <a class="thumb-link" href="#p83" aria-label="Open Shaiel Yitzchak · שיאל יצחק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Shaiel Yitzchak.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שיאל יצחק</span><span class="tn-en" lang="en" dir="ltr">Shaiel Yitzchak</span></span></a>
   <div class="modal" id="p83">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2303,7 +2311,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Charlotte-Yitzchak" data-person="new-person-32" data-couple="c29" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Charlotte-Yitzchak" data-person="new-person-32" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c34">
   <a class="thumb-link" href="#p84" aria-label="Open Charlotte Yitzchak · שרלוט יצחק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Charlotte Yitzchak.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרלוט יצחק</span><span class="tn-en" lang="en" dir="ltr">Charlotte Yitzchak</span></span></a>
   <div class="modal" id="p84">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2323,7 +2331,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Keren-Ann-Shapira-Cohen" data-person="new-person-139" data-couple="c75" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Keren-Ann-Shapira-Cohen" data-person="new-person-139" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c35">
   <a class="thumb-link" href="#p203" aria-label="Open Keren Ann Shapira Cohen · קרן אן שפירא כהן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/KASC Cohen.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">קרן אן שפירא כהן</span><span class="tn-en" lang="en" dir="ltr">Keren Ann Shapira Cohen</span></span></a>
   <div class="modal" id="p203">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2343,7 +2351,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Haniel-Cohen" data-person="haniel-cohen" data-couple="c75" data-notes="חבר ועד, יושב ראש הועד, עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Haniel-Cohen" data-person="haniel-cohen" data-notes="חבר ועד, יושב ראש הועד, עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c35">
   <a class="thumb-link" href="#p204" aria-label="Open Haniel Cohen · חניאל כהן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Haniel Cohen.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חניאל כהן</span><span class="tn-en" lang="en" dir="ltr">Haniel Cohen</span></span></a>
   <div class="modal" id="p204">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2363,7 +2371,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Avigal-Caspi" data-person="new-person-116" data-couple="c30" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Avigal-Caspi" data-person="new-person-116" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c36">
   <a class="thumb-link" href="#p87" aria-label="Open Avigal Caspi · אביגל כספי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אביגל כספי</span><span class="tn-en" lang="en" dir="ltr">Avigal Caspi</span></span></a>
   <div class="modal" id="p87">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2383,7 +2391,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Catriel-Caspi" data-person="new-person-115" data-couple="c30" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Catriel-Caspi" data-person="new-person-115" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c36">
   <a class="thumb-link" href="#p88" aria-label="Open Catriel Caspi · כתריאל כספי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">כתריאל כספי</span><span class="tn-en" lang="en" dir="ltr">Catriel Caspi</span></span></a>
   <div class="modal" id="p88">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2443,7 +2451,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sunny-Levy" data-person="sanny-levi" data-couple="c31" data-notes="אחראית על פעילויות לילדי הקהילה, השאלת ציוד לאנשים שיושבים שבעה, עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Sunny-Levy" data-person="sanny-levi" data-notes="אחראית על פעילויות לילדי הקהילה, השאלת ציוד לאנשים שיושבים שבעה, עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c37">
   <a class="thumb-link" href="#p91" aria-label="Open Sunny Levy · סני לוי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sunny Levy.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סני לוי</span><span class="tn-en" lang="en" dir="ltr">Sunny Levy</span></span></a>
   <div class="modal" id="p91">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2463,7 +2471,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="David-Levy" data-person="david-levy" data-couple="c31" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="David-Levy" data-person="david-levy" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c37">
   <a class="thumb-link" href="#p92" aria-label="Open David Levy · דוד לוי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/David Levy.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד לוי</span><span class="tn-en" lang="en" dir="ltr">David Levy</span></span></a>
   <div class="modal" id="p92">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2483,7 +2491,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Suzan-Lowinger" data-person="new-person-136" data-couple="c32" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Suzan-Lowinger" data-person="new-person-136" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c38">
   <a class="thumb-link" href="#p93" aria-label="Open Suzan Lowinger · סוזן לוינגר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סוזן לוינגר</span><span class="tn-en" lang="en" dir="ltr">Suzan Lowinger</span></span></a>
   <div class="modal" id="p93">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2503,7 +2511,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Ben-Zion-Lowinger" data-person="ben-zion-lowinger" data-couple="c32" data-notes="שיעור, עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Ben-Zion-Lowinger" data-person="ben-zion-lowinger" data-notes="שיעור, עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c38">
   <a class="thumb-link" href="#p94" aria-label="Open Ben-Zion Lowinger · בנציון לוינגר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ben-Zion Lowinger.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בנציון לוינגר</span><span class="tn-en" lang="en" dir="ltr">Ben-Zion Lowinger</span></span></a>
   <div class="modal" id="p94">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2523,9 +2531,9 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Efrat-Lorberboim" data-person="new-person-154" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c84">
-  <a class="thumb-link" href="#p219" aria-label="Open Efrat Lorberboim · אפרת לורברבוים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אפרת לורברבוים</span><span class="tn-en" lang="en" dir="ltr">Efrat Lorberboim</span></span></a>
-  <div class="modal" id="p219">
+<article class="item frame-left" id="Efrat-Lorberboim" data-person="new-person-154" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c39">
+  <a class="thumb-link" href="#p218" aria-label="Open Efrat Lorberboim · אפרת לורברבוים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אפרת לורברבוים</span><span class="tn-en" lang="en" dir="ltr">Efrat Lorberboim</span></span></a>
+  <div class="modal" id="p218">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
     <div class="modal-box" role="dialog" aria-modal="true" aria-label="Efrat Lorberboim · אפרת לורברבוים">
       <a class="modal-close" href="#close" aria-label="Close · סגירה">×</a>
@@ -2543,9 +2551,9 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Moshe-Lorberboim" data-person="new-person-153" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c84">
-  <a class="thumb-link" href="#p218" aria-label="Open Moshe Lorberboim · משה לורברבוים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">משה לורברבוים</span><span class="tn-en" lang="en" dir="ltr">Moshe Lorberboim</span></span></a>
-  <div class="modal" id="p218">
+<article class="item frame-right" id="Moshe-Lorberboim" data-person="new-person-153" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c39">
+  <a class="thumb-link" href="#p219" aria-label="Open Moshe Lorberboim · משה לורברבוים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">משה לורברבוים</span><span class="tn-en" lang="en" dir="ltr">Moshe Lorberboim</span></span></a>
+  <div class="modal" id="p219">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
     <div class="modal-box" role="dialog" aria-modal="true" aria-label="Moshe Lorberboim · משה לורברבוים">
       <a class="modal-close" href="#close" aria-label="Close · סגירה">×</a>
@@ -2563,7 +2571,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sandra-Lozowick" data-person="new-person-129" data-couple="c33" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Sandra-Lozowick" data-person="new-person-129" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c40">
   <a class="thumb-link" href="#p95" aria-label="Open Sandra Lozowick · סנדרה לזוביק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סנדרה לזוביק</span><span class="tn-en" lang="en" dir="ltr">Sandra Lozowick</span></span></a>
   <div class="modal" id="p95">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2583,7 +2591,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Pinchas-Lozowick" data-person="new-person-128" data-couple="c33" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Pinchas-Lozowick" data-person="new-person-128" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c40">
   <a class="thumb-link" href="#p96" aria-label="Open Pinchas Lozowick · פנחס לזוביק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">פנחס לזוביק</span><span class="tn-en" lang="en" dir="ltr">Pinchas Lozowick</span></span></a>
   <div class="modal" id="p96">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2683,7 +2691,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Moni-Meidani" data-person="new-person-38" data-couple="c34" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Moni-Meidani" data-person="new-person-38" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c41">
   <a class="thumb-link" href="#p101" aria-label="Open Moni Meidani · מוני מידני" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Moni Meidani.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מוני מידני</span><span class="tn-en" lang="en" dir="ltr">Moni Meidani</span></span></a>
   <div class="modal" id="p101">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2703,7 +2711,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Gitit-Meidani" data-person="new-person-39" data-couple="c34" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Gitit-Meidani" data-person="new-person-39" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c41">
   <a class="thumb-link" href="#p102" aria-label="Open Gitit Meidani · גיתית מידני" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Gitit Meidani.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">גיתית מידני</span><span class="tn-en" lang="en" dir="ltr">Gitit Meidani</span></span></a>
   <div class="modal" id="p102">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2723,7 +2731,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Hanna-Melchior" data-person="new-person-81" data-couple="c35" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Hanna-Melchior" data-person="new-person-81" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c42">
   <a class="thumb-link" href="#p103" aria-label="Open Hanna Melchior · חנה מלכיאור" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Hanna Melchior.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חנה מלכיאור</span><span class="tn-en" lang="en" dir="ltr">Hanna Melchior</span></span></a>
   <div class="modal" id="p103">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2743,7 +2751,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Michael-Melchior" data-person="rabbi-michael-melchior" data-couple="c35" data-notes="הרב של הקהילה, עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Rabbi-Michael-Melchior" data-person="rabbi-michael-melchior" data-notes="הרב של הקהילה, עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c42">
   <a class="thumb-link" href="#p104" aria-label="Open Rabbi Michael Melchior · הרב מיכאל מלכיאור" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Michael Melchior.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב מיכאל מלכיאור</span><span class="tn-en" lang="en" dir="ltr">Rabbi Michael Melchior</span></span></a>
   <div class="modal" id="p104">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2763,7 +2771,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Richard-Mandelbaum" data-person="new-person-53" data-couple="c36" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Richard-Mandelbaum" data-person="new-person-53" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c43">
   <a class="thumb-link" href="#p105" aria-label="Open Richard Mandelbaum · ירוחם מנדלבאום" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Richard Mandelbaum.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ירוחם מנדלבאום</span><span class="tn-en" lang="en" dir="ltr">Richard Mandelbaum</span></span></a>
   <div class="modal" id="p105">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2783,7 +2791,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Paulette-Mandelbaum" data-person="new-person-54" data-couple="c36" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Paulette-Mandelbaum" data-person="new-person-54" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c43">
   <a class="thumb-link" href="#p106" aria-label="Open Paulette Mandelbaum · פשי מנדלבאום" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Paulette Mandelbaum.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">פשי מנדלבאום</span><span class="tn-en" lang="en" dir="ltr">Paulette Mandelbaum</span></span></a>
   <div class="modal" id="p106">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2843,7 +2851,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="David-Makover" data-person="new-person-94" data-couple="c37" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="David-Makover" data-person="new-person-94" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c44">
   <a class="thumb-link" href="#p107" aria-label="Open David Makover · דוד מקובר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/David Makover.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד מקובר</span><span class="tn-en" lang="en" dir="ltr">David Makover</span></span></a>
   <div class="modal" id="p107">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2863,7 +2871,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Reena-Makover" data-person="new-person-93" data-couple="c37" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Reena-Makover" data-person="new-person-93" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c44">
   <a class="thumb-link" href="#p108" aria-label="Open Reena Makover · ראנה מקובר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Reena Makover.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ראנה מקובר</span><span class="tn-en" lang="en" dir="ltr">Reena Makover</span></span></a>
   <div class="modal" id="p108">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2883,7 +2891,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Stephen-Markowitz" data-person="stephen-markovitz" data-couple="c38" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Stephen-Markowitz" data-person="stephen-markovitz" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c45">
   <a class="thumb-link" href="#p111" aria-label="Open Stephen Markowitz · סטיבן מרקוביץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Steven Markovitz.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סטיבן מרקוביץ</span><span class="tn-en" lang="en" dir="ltr">Stephen Markowitz</span></span></a>
   <div class="modal" id="p111">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2903,7 +2911,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Gabrielle-Markowitz" data-person="new-person-42" data-couple="c38" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Gabrielle-Markowitz" data-person="new-person-42" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c45">
   <a class="thumb-link" href="#p112" aria-label="Open Gabrielle Markowitz · גבריאל מרקוביץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Gabrielle Markowitz.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">גבריאל מרקוביץ</span><span class="tn-en" lang="en" dir="ltr">Gabrielle Markowitz</span></span></a>
   <div class="modal" id="p112">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2963,7 +2971,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Yael-Nachstern" data-person="new-person-105" data-couple="c39" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Yael-Nachstern" data-person="new-person-105" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c46">
   <a class="thumb-link" href="#p113" aria-label="Open Yael Nachstern · יעל נכשטרן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יעל נכשטרן</span><span class="tn-en" lang="en" dir="ltr">Yael Nachstern</span></span></a>
   <div class="modal" id="p113">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -2983,7 +2991,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Boaz-Nachstern" data-person="new-person-104" data-couple="c39" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Boaz-Nachstern" data-person="new-person-104" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c46">
   <a class="thumb-link" href="#p114" aria-label="Open Boaz Nachstern · בעז נכשטרן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בעז נכשטרן</span><span class="tn-en" lang="en" dir="ltr">Boaz Nachstern</span></span></a>
   <div class="modal" id="p114">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3003,7 +3011,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Dori-Sobin" data-person="dori-sobin" data-couple="c40" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Dori-Sobin" data-person="dori-sobin" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c47">
   <a class="thumb-link" href="#p117" aria-label="Open Dori Sobin · דורי סובין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Dori Sobin.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דורי סובין</span><span class="tn-en" lang="en" dir="ltr">Dori Sobin</span></span></a>
   <div class="modal" id="p117">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3023,7 +3031,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Richard-Sobin" data-person="richard-sobin" data-couple="c40" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Richard-Sobin" data-person="richard-sobin" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c47">
   <a class="thumb-link" href="#p118" aria-label="Open Richard Sobin · ריצ'רד סובין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Richard Sobin.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ריצ'רד סובין</span><span class="tn-en" lang="en" dir="ltr">Richard Sobin</span></span></a>
   <div class="modal" id="p118">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3083,7 +3091,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Marlene-Stuczynski" data-person="new-person-24" data-couple="c41" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Marlene-Stuczynski" data-person="new-person-24" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c48">
   <a class="thumb-link" href="#p119" aria-label="Open Marlene Stuczynski · מרלן סטוצ'ינסקי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Marlene Stuczynski4.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מרלן סטוצ'ינסקי</span><span class="tn-en" lang="en" dir="ltr">Marlene Stuczynski</span></span></a>
   <div class="modal" id="p119">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3103,7 +3111,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Dov-Stuczynski" data-person="new-person-25" data-couple="c41" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Dov-Stuczynski" data-person="new-person-25" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c48">
   <a class="thumb-link" href="#p120" aria-label="Open Dov Stuczynski · דב סטוצ'ינסקי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Dov Stuczynski.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דב סטוצ'ינסקי</span><span class="tn-en" lang="en" dir="ltr">Dov Stuczynski</span></span></a>
   <div class="modal" id="p120">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3123,7 +3131,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Rabbi-Yedidya-Sinclair" data-person="rabbi-yedidya-sinclair" data-couple="c42" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Rabbi-Yedidya-Sinclair" data-person="rabbi-yedidya-sinclair" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c49">
   <a class="thumb-link" href="#p123" aria-label="Open Rabbi Yedidya Sinclair · הרב ידידיה סינקלייר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yedidya Sinclair.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב ידידיה סינקלייר</span><span class="tn-en" lang="en" dir="ltr">Rabbi Yedidya Sinclair</span></span></a>
   <div class="modal" id="p123">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3143,7 +3151,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yaffa-Aharonov" data-person="yaffa-aharonov" data-couple="c42" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Yaffa-Aharonov" data-person="yaffa-aharonov" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c49">
   <a class="thumb-link" href="#p124" aria-label="Open Yaffa Aharonov · יפה אהרונוב" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yafa Aharonov.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יפה אהרונוב</span><span class="tn-en" lang="en" dir="ltr">Yaffa Aharonov</span></span></a>
   <div class="modal" id="p124">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3163,7 +3171,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Eric-Sirkin" data-person="eric-sirkin" data-couple="c43" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Eric-Sirkin" data-person="eric-sirkin" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c50">
   <a class="thumb-link" href="#p125" aria-label="Open Eric Sirkin · אריק סירקין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Eric Sirkin.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אריק סירקין</span><span class="tn-en" lang="en" dir="ltr">Eric Sirkin</span></span></a>
   <div class="modal" id="p125">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3183,7 +3191,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Ellen-Amzallag" data-person="ellen-amzallag" data-couple="c43" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Ellen-Amzallag" data-person="ellen-amzallag" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c50">
   <a class="thumb-link" href="#p126" aria-label="Open Ellen Amzallag · אלן אמזלג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Ellen Amzallag.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אלן אמזלג</span><span class="tn-en" lang="en" dir="ltr">Ellen Amzallag</span></span></a>
   <div class="modal" id="p126">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3243,7 +3251,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Debra-Slonim" data-person="new-person-118" data-couple="c44" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Debra-Slonim" data-person="new-person-118" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c51">
   <a class="thumb-link" href="#p127" aria-label="Open Debra Slonim · דברה סלונים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דברה סלונים</span><span class="tn-en" lang="en" dir="ltr">Debra Slonim</span></span></a>
   <div class="modal" id="p127">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3263,7 +3271,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Nathan-Slonim" data-person="new-person-117" data-couple="c44" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Nathan-Slonim" data-person="new-person-117" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c51">
   <a class="thumb-link" href="#p128" aria-label="Open Nathan Slonim · נתן סלונים" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">נתן סלונים</span><span class="tn-en" lang="en" dir="ltr">Nathan Slonim</span></span></a>
   <div class="modal" id="p128">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3283,7 +3291,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Mel-Salzman" data-person="mel-salzman" data-couple="c45" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Mel-Salzman" data-person="mel-salzman" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c52">
   <a class="thumb-link" href="#p129" aria-label="Open Mel Salzman · מל סלצמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Mel Salzman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מל סלצמן</span><span class="tn-en" lang="en" dir="ltr">Mel Salzman</span></span></a>
   <div class="modal" id="p129">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3303,7 +3311,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Harriet-Salzman" data-person="harriet-salzman" data-couple="c45" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Harriet-Salzman" data-person="harriet-salzman" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c52">
   <a class="thumb-link" href="#p130" aria-label="Open Harriet Salzman · הרייט סלצמן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Harriet Salzman.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרייט סלצמן</span><span class="tn-en" lang="en" dir="ltr">Harriet Salzman</span></span></a>
   <div class="modal" id="p130">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3323,7 +3331,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Shmuel-Samuel" data-person="new-person-33" data-couple="c46" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Shmuel-Samuel" data-person="new-person-33" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c53">
   <a class="thumb-link" href="#p131" aria-label="Open Shmuel Samuel · שמואל סמואל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Shmuel Samuel.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שמואל סמואל</span><span class="tn-en" lang="en" dir="ltr">Shmuel Samuel</span></span></a>
   <div class="modal" id="p131">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3343,7 +3351,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Dvora-Samuel" data-person="new-person-34" data-couple="c46" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Dvora-Samuel" data-person="new-person-34" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c53">
   <a class="thumb-link" href="#p132" aria-label="Open Dvora Samuel · דבורה סמואל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Dvora Samuel.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דבורה סמואל</span><span class="tn-en" lang="en" dir="ltr">Dvora Samuel</span></span></a>
   <div class="modal" id="p132">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3363,7 +3371,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Jeffrey-Secunda" data-person="new-person-99" data-couple="c47" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Jeffrey-Secunda" data-person="new-person-99" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c54">
   <a class="thumb-link" href="#p133" aria-label="Open Jeffrey Secunda · ג'פרי סקונדה" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'פרי סקונדה</span><span class="tn-en" lang="en" dir="ltr">Jeffrey Secunda</span></span></a>
   <div class="modal" id="p133">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3383,7 +3391,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Lea-Secunda" data-person="lea-secunda" data-couple="c47" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Lea-Secunda" data-person="lea-secunda" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c54">
   <a class="thumb-link" href="#p134" aria-label="Open Lea Secunda · לאה סקונדה" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Lea Secunda.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">לאה סקונדה</span><span class="tn-en" lang="en" dir="ltr">Lea Secunda</span></span></a>
   <div class="modal" id="p134">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3403,7 +3411,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Yael-Porat" data-person="new-person-97" data-couple="c48" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Yael-Porat" data-person="new-person-97" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c55">
   <a class="thumb-link" href="#p137" aria-label="Open Yael Porat · יעל פורת" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yael Porat.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יעל פורת</span><span class="tn-en" lang="en" dir="ltr">Yael Porat</span></span></a>
   <div class="modal" id="p137">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3423,7 +3431,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Haim-Chen" data-person="new-person-121" data-couple="c48" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Haim-Chen" data-person="new-person-121" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c55">
   <a class="thumb-link" href="#p138" aria-label="Open Haim Chen · חיים חן" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חיים חן</span><span class="tn-en" lang="en" dir="ltr">Haim Chen</span></span></a>
   <div class="modal" id="p138">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3483,7 +3491,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Rachel-Feinmesser" data-person="rachel-feinmesser" data-couple="c49" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Rachel-Feinmesser" data-person="rachel-feinmesser" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c56">
   <a class="thumb-link" href="#p139" aria-label="Open Rachel Feinmesser · רחל פיינמסר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Rachel Feinmesser.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">רחל פיינמסר</span><span class="tn-en" lang="en" dir="ltr">Rachel Feinmesser</span></span></a>
   <div class="modal" id="p139">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3503,7 +3511,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jonny-Feinmesser" data-person="jonny-feinmesser" data-couple="c49" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Jonny-Feinmesser" data-person="jonny-feinmesser" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c56">
   <a class="thumb-link" href="#p140" aria-label="Open Jonny Feinmesser · ג'וני פיינמסר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jonny Feinmesser.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'וני פיינמסר</span><span class="tn-en" lang="en" dir="ltr">Jonny Feinmesser</span></span></a>
   <div class="modal" id="p140">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3523,7 +3531,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Michal-Finkelstein" data-person="new-person-143" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c77">
+<article class="item frame-left" id="Michal-Finkelstein" data-person="new-person-143" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c57">
   <a class="thumb-link" href="#p208" aria-label="Open Michal Finkelstein · מיכל פינקלשטיין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מיכל פינקלשטיין</span><span class="tn-en" lang="en" dir="ltr">Michal Finkelstein</span></span></a>
   <div class="modal" id="p208">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3543,7 +3551,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Billy-Wiesel" data-person="new-person-141" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c77">
+<article class="item frame-right" id="Billy-Wiesel" data-person="new-person-141" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c57">
   <a class="thumb-link" href="#p206" aria-label="Open Billy Wiesel · בילי ויזל" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בילי ויזל</span><span class="tn-en" lang="en" dir="ltr">Billy Wiesel</span></span></a>
   <div class="modal" id="p206">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3563,7 +3571,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Robin-Fishbein" data-person="new-person-127" data-couple="c50" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Robin-Fishbein" data-person="new-person-127" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c58">
   <a class="thumb-link" href="#p141" aria-label="Open Robin Fishbein · רובין פישביין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">רובין פישביין</span><span class="tn-en" lang="en" dir="ltr">Robin Fishbein</span></span></a>
   <div class="modal" id="p141">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3583,7 +3591,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="David-Yucht" data-person="new-person-126" data-couple="c50" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="David-Yucht" data-person="new-person-126" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c58">
   <a class="thumb-link" href="#p142" aria-label="Open David Yucht · דוד יוכט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד יוכט</span><span class="tn-en" lang="en" dir="ltr">David Yucht</span></span></a>
   <div class="modal" id="p142">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3643,7 +3651,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Susan-Frend" data-person="new-person-89" data-couple="c51" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Susan-Frend" data-person="new-person-89" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c59">
   <a class="thumb-link" href="#p145" aria-label="Open Susan Frend · סוזן פרנד" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Susan Frend.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סוזן פרנד</span><span class="tn-en" lang="en" dir="ltr">Susan Frend</span></span></a>
   <div class="modal" id="p145">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3663,7 +3671,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jeremy-Frend" data-person="new-person-90" data-couple="c51" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Jeremy-Frend" data-person="new-person-90" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c59">
   <a class="thumb-link" href="#p146" aria-label="Open Jeremy Frend · ג'רמי פרנד" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jeremy Frend.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'רמי פרנד</span><span class="tn-en" lang="en" dir="ltr">Jeremy Frend</span></span></a>
   <div class="modal" id="p146">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3683,7 +3691,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Shery-Chernofsky" data-person="new-person-109" data-couple="c52" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Shery-Chernofsky" data-person="new-person-109" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c60">
   <a class="thumb-link" href="#p149" aria-label="Open Shery Chernofsky · שרי צ'רנופסקי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרי צ'רנופסקי</span><span class="tn-en" lang="en" dir="ltr">Shery Chernofsky</span></span></a>
   <div class="modal" id="p149">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3703,7 +3711,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Michael-Chernofsky" data-person="new-person-108" data-couple="c52" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Michael-Chernofsky" data-person="new-person-108" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c60">
   <a class="thumb-link" href="#p150" aria-label="Open Michael Chernofsky · מיכאל צ'רנובסקי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מיכאל צ'רנובסקי</span><span class="tn-en" lang="en" dir="ltr">Michael Chernofsky</span></span></a>
   <div class="modal" id="p150">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3723,7 +3731,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Lia-Zucker" data-person="new-person-152" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c83">
+<article class="item frame-left" id="Lia-Zucker" data-person="new-person-152" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c61">
   <a class="thumb-link" href="#p217" aria-label="Open Lia Zucker · ליה צוקר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ליה צוקר</span><span class="tn-en" lang="en" dir="ltr">Lia Zucker</span></span></a>
   <div class="modal" id="p217">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3743,7 +3751,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Shlomo-Zucker" data-person="new-person-151" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c83">
+<article class="item frame-right" id="Shlomo-Zucker" data-person="new-person-151" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c61">
   <a class="thumb-link" href="#p216" aria-label="Open Shlomo Zucker · שלמה צוקר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שלמה צוקר</span><span class="tn-en" lang="en" dir="ltr">Shlomo Zucker</span></span></a>
   <div class="modal" id="p216">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3763,7 +3771,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Dina-Kornblau" data-person="new-person-103" data-couple="c53" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Dina-Kornblau" data-person="new-person-103" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c62">
   <a class="thumb-link" href="#p151" aria-label="Open Dina Kornblau · דינה קורנבלאו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דינה קורנבלאו</span><span class="tn-en" lang="en" dir="ltr">Dina Kornblau</span></span></a>
   <div class="modal" id="p151">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3783,7 +3791,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Barry-Kornblau" data-person="new-person-102" data-couple="c53" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Barry-Kornblau" data-person="new-person-102" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c62">
   <a class="thumb-link" href="#p152" aria-label="Open Barry Kornblau · ברי קורנבלאו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ברי קורנבלאו</span><span class="tn-en" lang="en" dir="ltr">Barry Kornblau</span></span></a>
   <div class="modal" id="p152">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3803,7 +3811,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Antony-Korenstein" data-person="new-person-67" data-couple="c54" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Antony-Korenstein" data-person="new-person-67" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c63">
   <a class="thumb-link" href="#p153" aria-label="Open Antony Korenstein · אנטוני קורנשטיין" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Antony Korenstein.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אנטוני קורנשטיין</span><span class="tn-en" lang="en" dir="ltr">Antony Korenstein</span></span></a>
   <div class="modal" id="p153">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3823,7 +3831,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Tova-Peretz" data-person="new-person-137" data-couple="c54" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Tova-Peretz" data-person="new-person-137" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c63">
   <a class="thumb-link" href="#p154" aria-label="Open Tova Peretz · טובה פרץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Tova Peretz.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">טובה פרץ</span><span class="tn-en" lang="en" dir="ltr">Tova Peretz</span></span></a>
   <div class="modal" id="p154">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3843,7 +3851,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Rabbi-Vernon-Kurtz" data-person="new-person-15" data-couple="c55" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Rabbi-Vernon-Kurtz" data-person="new-person-15" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c64">
   <a class="thumb-link" href="#p155" aria-label="Open Rabbi Vernon Kurtz · הרב ורנון קורץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Vernon Kurtz.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב ורנון קורץ</span><span class="tn-en" lang="en" dir="ltr">Rabbi Vernon Kurtz</span></span></a>
   <div class="modal" id="p155">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3863,7 +3871,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Bryna-Kurtz" data-person="new-person-16" data-couple="c55" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Bryna-Kurtz" data-person="new-person-16" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c64">
   <a class="thumb-link" href="#p156" aria-label="Open Bryna Kurtz · בריינה קורץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Bryna Kurtz.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">בריינה קורץ</span><span class="tn-en" lang="en" dir="ltr">Bryna Kurtz</span></span></a>
   <div class="modal" id="p156">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3883,7 +3891,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Rachel-Kedar" data-person="new-person-135" data-couple="c56" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Rachel-Kedar" data-person="new-person-135" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c65">
   <a class="thumb-link" href="#p157" aria-label="Open Rachel Kedar · רחל קידר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">רחל קידר</span><span class="tn-en" lang="en" dir="ltr">Rachel Kedar</span></span></a>
   <div class="modal" id="p157">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3903,7 +3911,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Gershon-Kedar" data-person="new-person-43" data-couple="c56" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Gershon-Kedar" data-person="new-person-43" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c65">
   <a class="thumb-link" href="#p158" aria-label="Open Gershon Kedar · גרשון קידר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Gershon Kedar.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">גרשון קידר</span><span class="tn-en" lang="en" dir="ltr">Gershon Kedar</span></span></a>
   <div class="modal" id="p158">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3923,7 +3931,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Alisa-Kurer" data-person="alisa-kurer" data-couple="c57" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Alisa-Kurer" data-person="alisa-kurer" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c66">
   <a class="thumb-link" href="#p159" aria-label="Open Alisa Kurer · אליסה קיורר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Alisa Kurer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אליסה קיורר</span><span class="tn-en" lang="en" dir="ltr">Alisa Kurer</span></span></a>
   <div class="modal" id="p159">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3943,7 +3951,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Stephen-Kurer" data-person="stephen-kurer" data-couple="c57" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Stephen-Kurer" data-person="stephen-kurer" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c66">
   <a class="thumb-link" href="#p160" aria-label="Open Stephen Kurer · סטפן קיורר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Steven Kurer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">סטפן קיורר</span><span class="tn-en" lang="en" dir="ltr">Stephen Kurer</span></span></a>
   <div class="modal" id="p160">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3963,7 +3971,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Gad-Kroizer" data-person="new-person-30" data-couple="c58" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Gad-Kroizer" data-person="new-person-30" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c67">
   <a class="thumb-link" href="#p161" aria-label="Open Gad Kroizer · גד קרויזר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Gad Kroizer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">גד קרויזר</span><span class="tn-en" lang="en" dir="ltr">Gad Kroizer</span></span></a>
   <div class="modal" id="p161">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -3983,7 +3991,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Miryam-Kroizer" data-person="new-person-29" data-couple="c58" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Miryam-Kroizer" data-person="new-person-29" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c67">
   <a class="thumb-link" href="#p162" aria-label="Open Miryam Kroizer · מרים קרויזר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Miryam Kroizer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מרים קרויזר</span><span class="tn-en" lang="en" dir="ltr">Miryam Kroizer</span></span></a>
   <div class="modal" id="p162">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4003,7 +4011,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Moshe-Kranc" data-person="new-person-87" data-couple="c59" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Moshe-Kranc" data-person="new-person-87" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c68">
   <a class="thumb-link" href="#p163" aria-label="Open Moshe Kranc · משה קרנץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Moshe Kranc.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">משה קרנץ</span><span class="tn-en" lang="en" dir="ltr">Moshe Kranc</span></span></a>
   <div class="modal" id="p163">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4023,7 +4031,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Elisheva-Kranc" data-person="new-person-86" data-couple="c59" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Elisheva-Kranc" data-person="new-person-86" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c68">
   <a class="thumb-link" href="#p164" aria-label="Open Elisheva Kranc · אלישבע קרנץ" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Elisheva Kranc.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אלישבע קרנץ</span><span class="tn-en" lang="en" dir="ltr">Elisheva Kranc</span></span></a>
   <div class="modal" id="p164">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4043,7 +4051,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Asaf-Rosen-Zvi" data-person="new-person-61" data-couple="c60" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Asaf-Rosen-Zvi" data-person="new-person-61" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c69">
   <a class="thumb-link" href="#p165" aria-label="Open Asaf Rosen-Zvi · אסף רוזן-צבי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Asaf Rosen-Zvi2.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אסף רוזן-צבי</span><span class="tn-en" lang="en" dir="ltr">Asaf Rosen-Zvi</span></span></a>
   <div class="modal" id="p165">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4063,7 +4071,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yehudit-Rosen-Zvi" data-person="new-person-62" data-couple="c60" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Yehudit-Rosen-Zvi" data-person="new-person-62" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c69">
   <a class="thumb-link" href="#p166" aria-label="Open Yehudit Rosen-Zvi · יהודית רוזן-צבי" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yehudit Rosen-Zvi.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יהודית רוזן-צבי</span><span class="tn-en" lang="en" dir="ltr">Yehudit Rosen-Zvi</span></span></a>
   <div class="modal" id="p166">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4123,7 +4131,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Sara-Rozencwajg" data-person="new-person-14" data-couple="c61" data-notes="חברת ועד, אחראית ארועי תרבות, עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Sara-Rozencwajg" data-person="new-person-14" data-notes="חברת ועד, אחראית ארועי תרבות, עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c70">
   <a class="thumb-link" href="#p169" aria-label="Open Sara Rozencwajg · שרה רוזנצוייג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sara Rozenzwejg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שרה רוזנצוייג</span><span class="tn-en" lang="en" dir="ltr">Sara Rozencwajg</span></span></a>
   <div class="modal" id="p169">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4143,7 +4151,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Chanoch-Rozencwajg" data-person="chanoch-rozencwajg" data-couple="c61" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Chanoch-Rozencwajg" data-person="chanoch-rozencwajg" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c70">
   <a class="thumb-link" href="#p170" aria-label="Open Chanoch Rozencwajg · חנוך רוזנצוייג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Chanoch Rozenzwejg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">חנוך רוזנצוייג</span><span class="tn-en" lang="en" dir="ltr">Chanoch Rozencwajg</span></span></a>
   <div class="modal" id="p170">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4163,7 +4171,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Tavy-Rosner" data-person="new-person-47" data-couple="c62" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Tavy-Rosner" data-person="new-person-47" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c71">
   <a class="thumb-link" href="#p171" aria-label="Open Tavy Rosner · דוד רוזנר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Tavy Rosner.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד רוזנר</span><span class="tn-en" lang="en" dir="ltr">Tavy Rosner</span></span></a>
   <div class="modal" id="p171">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4183,7 +4191,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jessica-Rosner" data-person="new-person-48" data-couple="c62" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Jessica-Rosner" data-person="new-person-48" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c71">
   <a class="thumb-link" href="#p172" aria-label="Open Jessica Rosner · ג'סיקה רוזנר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jessica Rosner.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'סיקה רוזנר</span><span class="tn-en" lang="en" dir="ltr">Jessica Rosner</span></span></a>
   <div class="modal" id="p172">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4203,7 +4211,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Barbara-Roth" data-person="new-person-26" data-couple="c63" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Barbara-Roth" data-person="new-person-26" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c72">
   <a class="thumb-link" href="#p173" aria-label="Open Barbara Roth · ברברה רוט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Barbara Roth.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ברברה רוט</span><span class="tn-en" lang="en" dir="ltr">Barbara Roth</span></span></a>
   <div class="modal" id="p173">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4223,7 +4231,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Rabbi-Joel-Roth" data-person="new-person-27" data-couple="c63" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Rabbi-Joel-Roth" data-person="new-person-27" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c72">
   <a class="thumb-link" href="#p174" aria-label="Open Rabbi Joel Roth · הרב יואל רוט" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Joel Roth.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרב יואל רוט</span><span class="tn-en" lang="en" dir="ltr">Rabbi Joel Roth</span></span></a>
   <div class="modal" id="p174">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4243,7 +4251,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Michel-Rottenberg" data-person="new-person-6" data-couple="c64" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Michel-Rottenberg" data-person="new-person-6" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c73">
   <a class="thumb-link" href="#p175" aria-label="Open Michel Rottenberg · מישל רוטנברג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Michel Rottenberg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מישל רוטנברג</span><span class="tn-en" lang="en" dir="ltr">Michel Rottenberg</span></span></a>
   <div class="modal" id="p175">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4263,7 +4271,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Helene-Rottenberg" data-person="new-person-7" data-couple="c64" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Helene-Rottenberg" data-person="new-person-7" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c73">
   <a class="thumb-link" href="#p176" aria-label="Open Helene Rottenberg · הלן רוטנברג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Helene Rottenberg.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הלן רוטנברג</span><span class="tn-en" lang="en" dir="ltr">Helene Rottenberg</span></span></a>
   <div class="modal" id="p176">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4363,7 +4371,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Joanna-Rees" data-person="new-person-46" data-couple="c65" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Joanna-Rees" data-person="new-person-46" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c74">
   <a class="thumb-link" href="#p179" aria-label="Open Joanna Rees · ג'ואנה ריס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Joanna Rees.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'ואנה ריס</span><span class="tn-en" lang="en" dir="ltr">Joanna Rees</span></span></a>
   <div class="modal" id="p179">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4383,7 +4391,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jeremy-Rees" data-person="new-person-45" data-couple="c65" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Jeremy-Rees" data-person="new-person-45" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c74">
   <a class="thumb-link" href="#p180" aria-label="Open Jeremy Rees · ג'רמי ריס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jeremy Rees.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'רמי ריס</span><span class="tn-en" lang="en" dir="ltr">Jeremy Rees</span></span></a>
   <div class="modal" id="p180">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4403,7 +4411,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Joel-Rich" data-person="new-person-18" data-couple="c66" data-notes="שיעור, עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Joel-Rich" data-person="new-person-18" data-notes="שיעור, עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c75">
   <a class="thumb-link" href="#p181" aria-label="Open Joel Rich · יואל ריץ'" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Joel Rich.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יואל ריץ'</span><span class="tn-en" lang="en" dir="ltr">Joel Rich</span></span></a>
   <div class="modal" id="p181">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4423,7 +4431,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Barbara-Rich" data-person="new-person-19" data-couple="c66" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Barbara-Rich" data-person="new-person-19" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c75">
   <a class="thumb-link" href="#p182" aria-label="Open Barbara Rich · ברברה ריץ'" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Barbara Rich.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ברברה ריץ'</span><span class="tn-en" lang="en" dir="ltr">Barbara Rich</span></span></a>
   <div class="modal" id="p182">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4443,7 +4451,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Elisheva-Shabo" data-person="new-person-84" data-couple="c67" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Elisheva-Shabo" data-person="new-person-84" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c76">
   <a class="thumb-link" href="#p183" aria-label="Open Elisheva Shabo · אלישבע שבו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Elisheva Shabo.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אלישבע שבו</span><span class="tn-en" lang="en" dir="ltr">Elisheva Shabo</span></span></a>
   <div class="modal" id="p183">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4463,7 +4471,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Yaniv-Shabo" data-person="new-person-83" data-couple="c67" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Yaniv-Shabo" data-person="new-person-83" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c76">
   <a class="thumb-link" href="#p184" aria-label="Open Yaniv Shabo · יניב שבו" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Yaniv Shabo.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יניב שבו</span><span class="tn-en" lang="en" dir="ltr">Yaniv Shabo</span></span></a>
   <div class="modal" id="p184">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4483,7 +4491,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Richard-Shavei-Tzion" data-person="new-person" data-couple="c68" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Richard-Shavei-Tzion" data-person="new-person" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c77">
   <a class="thumb-link" href="#p185" aria-label="Open Richard Shavei-Tzion · ריצ'רד שבי-ציון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Richard Shavei-Tzion.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ריצ'רד שבי-ציון</span><span class="tn-en" lang="en" dir="ltr">Richard Shavei-Tzion</span></span></a>
   <div class="modal" id="p185">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4503,7 +4511,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Sheryl-Shavei-Tzion" data-person="new-person-2" data-couple="c68" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Sheryl-Shavei-Tzion" data-person="new-person-2" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c77">
   <a class="thumb-link" href="#p186" aria-label="Open Sheryl Shavei-Tzion · שריל שבי-ציון" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Sheryl Shavey-Tzion.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">שריל שבי-ציון</span><span class="tn-en" lang="en" dir="ltr">Sheryl Shavei-Tzion</span></span></a>
   <div class="modal" id="p186">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4523,7 +4531,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Harriet-Shabbat-Fuss" data-person="new-person-140" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c76">
+<article class="item frame-left" id="Harriet-Shabbat-Fuss" data-person="new-person-140" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c78">
   <a class="thumb-link" href="#p205" aria-label="Open Harriet Shabbat-Fuss · הרייט שבת-פוס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">הרייט שבת-פוס</span><span class="tn-en" lang="en" dir="ltr">Harriet Shabbat-Fuss</span></span></a>
   <div class="modal" id="p205">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4543,7 +4551,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Alex-Shabbat-Fuss" data-person="new-person-75" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c76">
+<article class="item frame-right" id="Alex-Shabbat-Fuss" data-person="new-person-75" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c78">
   <a class="thumb-link" href="#p178" aria-label="Open Alex Shabbat-Fuss · אלכס שבת-פוס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Alex Fuss1.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">אלכס שבת-פוס</span><span class="tn-en" lang="en" dir="ltr">Alex Shabbat-Fuss</span></span></a>
   <div class="modal" id="p178">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4563,7 +4571,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Debbie-Milstein-Schottenfels" data-person="new-person-111" data-couple="c69" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Debbie-Milstein-Schottenfels" data-person="new-person-111" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c79">
   <a class="thumb-link" href="#p189" aria-label="Open Debbie Milstein Schottenfels · דבי מילשטין שוטנפלס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Debbie Milstein Schottenfels.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דבי מילשטין שוטנפלס</span><span class="tn-en" lang="en" dir="ltr">Debbie Milstein Schottenfels</span></span></a>
   <div class="modal" id="p189">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4583,7 +4591,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="David-Schottenfels" data-person="new-person-110" data-couple="c69" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="David-Schottenfels" data-person="new-person-110" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c79">
   <a class="thumb-link" href="#p190" aria-label="Open David Schottenfels · דוד שוטנפלס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/David Schottenfels.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דוד שוטנפלס</span><span class="tn-en" lang="en" dir="ltr">David Schottenfels</span></span></a>
   <div class="modal" id="p190">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4603,7 +4611,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Dorit-Schostak" data-person="new-person-92" data-couple="c70" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-left" id="Dorit-Schostak" data-person="new-person-92" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c80">
   <a class="thumb-link" href="#p191" aria-label="Open Dorit Schostak · דורית שוסטק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Dorit Schostak.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דורית שוסטק</span><span class="tn-en" lang="en" dir="ltr">Dorit Schostak</span></span></a>
   <div class="modal" id="p191">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4623,7 +4631,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Zvi-Schostak" data-person="new-person-91" data-couple="c70" data-notes="עם בן/בת זוג, עם תמונה, עם מידע">
+<article class="item frame-right" id="Zvi-Schostak" data-person="new-person-91" data-notes="עם בן/בת זוג, עם תמונה, עם מידע" data-couple="c80">
   <a class="thumb-link" href="#p192" aria-label="Open Zvi Schostak · צבי שוסטק" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Zvi Schostak.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">צבי שוסטק</span><span class="tn-en" lang="en" dir="ltr">Zvi Schostak</span></span></a>
   <div class="modal" id="p192">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4643,7 +4651,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Zeev-Ben-Shahar" data-person="new-person-120" data-couple="c71" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Zeev-Ben-Shahar" data-person="new-person-120" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c81">
   <a class="thumb-link" href="#p193" aria-label="Open Zeev Ben Shahar · זאב בן שחר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">זאב בן שחר</span><span class="tn-en" lang="en" dir="ltr">Zeev Ben Shahar</span></span></a>
   <div class="modal" id="p193">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4663,7 +4671,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Dyonna-Ginsburg" data-person="new-person-119" data-couple="c71" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="Dyonna-Ginsburg" data-person="new-person-119" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c81">
   <a class="thumb-link" href="#p194" aria-label="Open Dyonna Ginsburg · דיונה גינזבורג" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">דיונה גינזבורג</span><span class="tn-en" lang="en" dir="ltr">Dyonna Ginsburg</span></span></a>
   <div class="modal" id="p194">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4723,7 +4731,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Naomi-Schechter" data-person="new-person-23" data-couple="c72" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Naomi-Schechter" data-person="new-person-23" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c82">
   <a class="thumb-link" href="#p197" aria-label="Open Naomi Schechter · נעומי שכטר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Neomi Schechter.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">נעומי שכטר</span><span class="tn-en" lang="en" dir="ltr">Naomi Schechter</span></span></a>
   <div class="modal" id="p197">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4743,7 +4751,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Jonathan-Price" data-person="jonathan-price" data-couple="c72" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Jonathan-Price" data-person="jonathan-price" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c82">
   <a class="thumb-link" href="#p198" aria-label="Open Jonathan Price · יונתן פרייס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Jonathan Price.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">יונתן פרייס</span><span class="tn-en" lang="en" dir="ltr">Jonathan Price</span></span></a>
   <div class="modal" id="p198">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4763,7 +4771,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Joanna-Schneeweiss" data-person="new-person-107" data-couple="c73" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-left" id="Joanna-Schneeweiss" data-person="new-person-107" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c83">
   <a class="thumb-link" href="#p199" aria-label="Open Joanna Schneeweiss · ג'ואנה שניוויס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ג'ואנה שניוויס</span><span class="tn-en" lang="en" dir="ltr">Joanna Schneeweiss</span></span></a>
   <div class="modal" id="p199">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4783,7 +4791,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="D-J-Schneeweiss" data-person="new-person-106" data-couple="c73" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע">
+<article class="item frame-right" id="D-J-Schneeweiss" data-person="new-person-106" data-notes="עם בן/בת זוג, בלי תמונה, בלי מידע" data-couple="c83">
   <a class="thumb-link" href="#p200" aria-label="Open D J Schneeweiss · ד. ג'י שניוויס" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">ד. ג'י שניוויס</span><span class="tn-en" lang="en" dir="ltr">D J Schneeweiss</span></span></a>
   <div class="modal" id="p200">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4803,7 +4811,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-left" id="Paul-Schaefer" data-person="paul-schaefer" data-couple="c74" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-left" id="Paul-Schaefer" data-person="paul-schaefer" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c84">
   <a class="thumb-link" href="#p201" aria-label="Open Paul Schaefer · פול שפר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Paul Schaefer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">פול שפר</span><span class="tn-en" lang="en" dir="ltr">Paul Schaefer</span></span></a>
   <div class="modal" id="p201">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
@@ -4823,7 +4831,7 @@ body.editing .thumb-link { cursor: grab; }
     </div>
   </div>
 </article>
-<article class="item frame-right" id="Miriam-Schaefer" data-person="new-person-41" data-couple="c74" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע">
+<article class="item frame-right" id="Miriam-Schaefer" data-person="new-person-41" data-notes="עם בן/בת זוג, עם תמונה, בלי מידע" data-couple="c84">
   <a class="thumb-link" href="#p202" aria-label="Open Miriam Schaefer · מרים שפר" draggable="false"><img class="thumb" alt="" loading="lazy" draggable="false" src="p/Miriam Schaefer.jpg"><span class="thumb-names" aria-hidden="true"><span class="tn-he" lang="he" dir="rtl">מרים שפר</span><span class="tn-en" lang="en" dir="ltr">Miriam Schaefer</span></span></a>
   <div class="modal" id="p202">
     <a class="modal-backdrop" href="#close" aria-label="Close" tabindex="-1"></a>
