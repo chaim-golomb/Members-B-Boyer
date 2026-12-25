@@ -183,6 +183,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Seg
 #capHost #cap .ttl{font-size:13px;flex-wrap:wrap;gap:2px 10px}
 #capHost #cap .txt{grid-template-columns:1fr;gap:8px}
 #capHost #cap .en,#capHost #cap .hb{font-size:18px;line-height:1.35}
+/* phones: the subtitle of the narrated language is on top (with no narration: English) */
+#capHost #cap[data-voice=he] .hb{order:-1}
 .viewport.mobv{border-radius:14px 14px 0 0}
 .sample{position:absolute;right:14px;top:574px;z-index:46;font:12px/1 Assistant,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
 #cap{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:70;background:#1b2129;color:#fff;font-family:Assistant,"Segoe UI",Arial,sans-serif;padding:18px 34px;display:grid;grid-template-rows:auto 1fr;gap:10px;border-top:4px solid #2f5d8a}
@@ -713,7 +715,7 @@ function say(info){
 }
 function hush(){ const was=speaking; speaking=false; spokenKey=''; ttsPaused=false; heldClip=null; if(was&&!TODA.paused) TODA.pause(); NARR.onended=null; NARR.pause(); if(was){ try{ if(tts) tts.stop(); else if(WS) WS.cancel(); }catch(e){} } }
 function setVoice(v){
-  voice=v;
+  voice=v; $('cap').dataset.voice=v;   // phones: puts this language's subtitle on top
   document.querySelectorAll('#spk button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   if(v==='off'){ hush(); return; }
   if(t>=TOTAL) t=0;
